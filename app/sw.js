@@ -1,9 +1,10 @@
 /* Calculadora IRRF 2026 - service worker (app shell offline) */
-var CACHE = 'irrf2026-2026.09.09.8';
+var CACHE = 'irrf2026-2026.09.09.9';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'
+  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png',
+  './fonts/fonts.css', './fonts/Inter.woff2', './fonts/JetBrainsMono.woff2'
 ];
 
 self.addEventListener('install', function (e) {

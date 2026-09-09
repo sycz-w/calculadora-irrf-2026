@@ -116,7 +116,8 @@ var CACHE = 'irrf2026-__VERSAO__';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
-  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png'
+  './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png',
+  './fonts/fonts.css', './fonts/Inter.woff2', './fonts/JetBrainsMono.woff2'
 ];
 
 self.addEventListener('install', function (e) {
@@ -163,12 +164,13 @@ HEAD_META = """<meta name="viewport" content="width=device-width, initial-scale=
 <meta name="apple-mobile-web-app-title" content="IRRF 2026">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">"""
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="referrer" content="no-referrer">"""
 old = '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
 assert old in pwa
 pwa = pwa.replace(old, HEAD_META)
 
-old = '      <button class="hd-btn" onclick="window.print()" title="Imprimir">&#128424;</button>'
+old = '      <button class="hd-btn" id="btn-print" title="Imprimir">&#128424;</button>'
 assert old in pwa
 pwa = pwa.replace(old, old + '\n      <button class="hd-btn" id="btn-inst" title="Instalar app" style="display:none">&#11015;</button>')
 
@@ -230,9 +232,23 @@ window.addEventListener('offline', function () { toast('Sem conexao: o app conti
 old = '</script>\n</body>'
 assert old in pwa
 pwa = pwa.replace(old, PWA_JS)
+import re as _re
+_m = _re.search(r'<link href="https://fonts\.googleapis\.com[^>]*>', pwa)
+assert _m, 'link do Google Fonts nao encontrado'
+pwa = pwa.replace(_m.group(0), '<link rel="stylesheet" href="fonts/fonts.css">')
+
 old = 'Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite</div>'
 assert old in pwa
 pwa = pwa.replace(old, 'Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite<br><span id="versao">Vers&atilde;o ' + VERSAO + '</span></div>')
+import hashlib as _hl, base64 as _b64
+_scripts = _re.findall(r'<script>([\s\S]*?)</script>', pwa)
+assert len(_scripts) == 1, 'esperado um unico bloco de script inline'
+_hash = 'sha256-' + _b64.b64encode(_hl.sha256(_scripts[0].encode('utf-8')).digest()).decode()
+CSP = ("default-src 'none'; script-src 'self' '" + _hash + "'; style-src 'self' 'unsafe-inline'; "
+       "img-src 'self' data:; font-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; "
+       "base-uri 'none'; form-action 'none'; object-src 'none'")
+pwa = pwa.replace('<meta name="referrer" content="no-referrer">',
+                  '<meta http-equiv="Content-Security-Policy" content="' + CSP + '">\n<meta name="referrer" content="no-referrer">')
 io.open('app/index.html', 'w', encoding='utf-8', newline='\n').write(pwa)
 
 # ---------- VERSAO ARTIFACT (sem doctype/html/head/body) ----------
@@ -256,6 +272,7 @@ Arquivos:
 - manifest.webmanifest  nome, icones e cores do app
 - sw.js                 service worker (cache do app para uso offline)
 - icons/                icones 192, 512, maskable e apple-touch
+- fonts/                Inter e JetBrains Mono locais (sem conexao com o Google Fonts)
 
 Testar localmente (precisa de servidor http; service worker nao roda em file://):
 

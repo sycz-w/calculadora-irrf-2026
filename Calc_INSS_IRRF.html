@@ -198,7 +198,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
     </div>
     <div class="hd-r">
       <button class="hd-btn" id="btn-tema" title="Tema">&#127769;</button>
-      <button class="hd-btn" onclick="window.print()" title="Imprimir">&#128424;</button>
+      <button class="hd-btn" id="btn-print" title="Imprimir">&#128424;</button>
     </div>
   </div>
 </header>
@@ -646,16 +646,24 @@ function addHist(entry) {
 function renderHist() {
   var c = $('hist'), list = getHist();
   if (!c) return;
+  c.textContent = '';
   if (!list.length) {
-    c.innerHTML = '<div class="hi-empty">Nenhum calculo ainda</div>';
+    var e = document.createElement('div'); e.className = 'hi-empty'; e.textContent = 'Nenhum calculo ainda';
+    c.appendChild(e);
     return;
   }
-  var html = '';
+  // Montado via DOM (sem innerHTML): o conteudo do historico nunca e interpretado como HTML.
   for (var i = 0; i < list.length; i++) {
     var h = list[i];
-    html += '<div class="hi" onclick="restHist(' + i + ')"><div><div style="font-weight:600;font-size:.78rem">' + h.tipo + '</div><div class="tm">' + h.tm + '</div></div><div class="vl">' + h.res + '</div></div>';
+    var it = document.createElement('div'); it.className = 'hi'; it.setAttribute('data-i', i);
+    var l = document.createElement('div');
+    var t = document.createElement('div'); t.style.fontWeight = '600'; t.style.fontSize = '.78rem'; t.textContent = String(h.tipo || '');
+    var tm = document.createElement('div'); tm.className = 'tm'; tm.textContent = String(h.tm || '');
+    l.appendChild(t); l.appendChild(tm);
+    var v = document.createElement('div'); v.className = 'vl'; v.textContent = String(h.res || '');
+    it.appendChild(l); it.appendChild(v);
+    c.appendChild(it);
   }
-  c.innerHTML = html;
 }
 function limparHist() {
   try { localStorage.removeItem('irrfh'); } catch(e) {}
@@ -663,7 +671,7 @@ function limparHist() {
 }
 function restHist(idx) {
   var h = getHist()[idx];
-  if (!h) return;
+  if (!h || typeof h.inp !== 'number') return;
   if (h.tipo.indexOf('Bruto') >= 0) {
     $('in-bruto').value = h.inp;
     $('in-dep-n').value = h.d || 0;
@@ -683,6 +691,14 @@ function restHist(idx) {
   }
 }
 try { $('btn-limpa').addEventListener('click', limparHist); } catch(e) {}
+try { $('btn-print').addEventListener('click', function () { window.print(); }); } catch(e) {}
+try {
+  $('hist').addEventListener('click', function (ev) {
+    var el = ev.target;
+    while (el && el !== this && !el.getAttribute('data-i')) el = el.parentNode;
+    if (el && el !== this) restHist(parseInt(el.getAttribute('data-i'), 10));
+  });
+} catch(e) {}
 
 /* ================================================================
    GRAFICO
