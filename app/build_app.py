@@ -5,6 +5,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 os.chdir(r'D:\HD_Bk1\Calc\Calc_2026')
 SRC = 'Calc_INSS_IRRF.html'
+
+# Versao do app: data de hoje + numero do proximo commit (o build roda antes do commit).
+import datetime, subprocess
+try:
+    _n = int(subprocess.check_output(['git', 'rev-list', '--count', 'HEAD']).decode().strip()) + 1
+except Exception:
+    _n = 0
+VERSAO = datetime.date.today().strftime('%Y.%m.%d') + '.' + str(_n)
+print('versao do app:', VERSAO)
 html = io.open(SRC, encoding='utf-8').read()
 os.makedirs('app/icons', exist_ok=True)
 
@@ -101,7 +110,7 @@ io.open('app/manifest.webmanifest', 'w', encoding='utf-8', newline='\n').write(M
 
 # ---------- SERVICE WORKER ----------
 SW = """/* Calculadora IRRF 2026 - service worker (app shell offline) */
-var CACHE = 'irrf2026-v1';
+var CACHE = 'irrf2026-__VERSAO__';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
@@ -137,7 +146,7 @@ self.addEventListener('fetch', function (e) {
   );
 });
 """
-io.open('app/sw.js', 'w', encoding='utf-8', newline='\n').write(SW)
+io.open('app/sw.js', 'w', encoding='utf-8', newline='\n').write(SW.replace('__VERSAO__', VERSAO))
 
 # ---------- INDEX.HTML (PWA) ----------
 pwa = html
@@ -193,7 +202,16 @@ try {
 window.addEventListener('appinstalled', function () { toast('App instalado'); });
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
+    // Quando um service worker novo assume a pagina, recarrega uma vez para mostrar a versao nova.
+    var recarregando = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (recarregando || !navigator.serviceWorker.controller) return;
+      recarregando = true;
+      toast('Atualizando para a versao nova...');
+      setTimeout(function () { location.reload(); }, 700);
+    });
     navigator.serviceWorker.register('sw.js').then(function (reg) {
+      try { reg.update(); } catch (e) {}
       if (!navigator.serviceWorker.controller) {
         reg.addEventListener('updatefound', function () {
           var w = reg.installing;
@@ -210,6 +228,9 @@ window.addEventListener('offline', function () { toast('Sem conexao: o app conti
 old = '</script>\n</body>'
 assert old in pwa
 pwa = pwa.replace(old, PWA_JS)
+old = 'Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite</div>'
+assert old in pwa
+pwa = pwa.replace(old, 'Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite<br><span id="versao">Vers&atilde;o ' + VERSAO + '</span></div>')
 io.open('app/index.html', 'w', encoding='utf-8', newline='\n').write(pwa)
 
 # ---------- VERSAO ARTIFACT (sem doctype/html/head/body) ----------
@@ -240,8 +261,9 @@ Testar localmente (precisa de servidor http; service worker nao roda em file://)
 
 e abrir http://localhost:8765/
 
-Ao alterar a calculadora, regerar index.html a partir de Calc_INSS_IRRF.html (script build_app.py)
-e trocar a constante CACHE em sw.js (v1 -> v2) para que os usuarios recebam a versao nova.
+Ao alterar a calculadora, rode "python app/build_app.py" e envie para a branch main.
+O build gera sozinho um numero de versao novo (data + numero do commit), grava no rodape do
+app e no nome do cache do service worker; os apps instalados detectam e recarregam sozinhos.
 """
 io.open('app/LEIA-ME.md', 'w', encoding='utf-8', newline='\n').write(LEIAME)
 

@@ -17,5 +17,6 @@ Testar localmente (precisa de servidor http; service worker nao roda em file://)
 
 e abrir http://localhost:8765/
 
-Ao alterar a calculadora, regerar index.html a partir de Calc_INSS_IRRF.html (script build_app.py)
-e trocar a constante CACHE em sw.js (v1 -> v2) para que os usuarios recebam a versao nova.
+Ao alterar a calculadora, rode "python app/build_app.py" e envie para a branch main.
+O build gera sozinho um numero de versao novo (data + numero do commit), grava no rodape do
+app e no nome do cache do service worker; os apps instalados detectam e recarregam sozinhos.

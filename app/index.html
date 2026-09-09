@@ -452,7 +452,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
   </div>
 </div>
 
-<div class="lg"><b>Nota:</b> Esta calculadora &eacute; uma simula&ccedil;&atilde;o informativa. Valores reais podem variar conforme a folha de pagamento da empresa.<br>Dependente: R$ 189,59 &middot; Simplificado: R$ 607,20 &middot; Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite</div>
+<div class="lg"><b>Nota:</b> Esta calculadora &eacute; uma simula&ccedil;&atilde;o informativa. Valores reais podem variar conforme a folha de pagamento da empresa.<br>Dependente: R$ 189,59 &middot; Simplificado: R$ 607,20 &middot; Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite<br><span id="versao">Vers&atilde;o 2026.09.09.7</span></div>
 
 </div>
 
@@ -997,7 +997,16 @@ try {
 window.addEventListener('appinstalled', function () { toast('App instalado'); });
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
+    // Quando um service worker novo assume a pagina, recarrega uma vez para mostrar a versao nova.
+    var recarregando = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (recarregando || !navigator.serviceWorker.controller) return;
+      recarregando = true;
+      toast('Atualizando para a versao nova...');
+      setTimeout(function () { location.reload(); }, 700);
+    });
     navigator.serviceWorker.register('sw.js').then(function (reg) {
+      try { reg.update(); } catch (e) {}
       if (!navigator.serviceWorker.controller) {
         reg.addEventListener('updatefound', function () {
           var w = reg.installing;
