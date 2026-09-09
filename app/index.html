@@ -971,26 +971,8 @@ function bindEvents() {
 bindEvents();
 renderHist();
 
-// Se houver valor no historico, carrega
-var last = getHist()[0];
-if (last) {
-  if (last.tipo.indexOf('Bruto') >= 0) {
-    $('in-bruto').value = last.inp;
-    $('in-dep-n').value = last.d || 0;
-    $('in-pen-n').value = last.p || '';
-    $('in-out-n').value = last.o || '';
-    $('ts-n').checked = last.s !== false;
-    calcNormal();
-  } else {
-    $('in-liq').value = last.inp;
-    $('in-dep-r').value = last.d || 0;
-    $('in-pen-r').value = last.p || '';
-    $('in-out-r').value = last.o || '';
-    $('ts-r').checked = last.s !== false;
-    tabs[1].click();
-    calcReversa();
-  }
-}
+// Ao recarregar, a calculadora abre limpa (o historico fica disponivel na lista para restaurar).
+calcNormal();
 
 /* ================================================================
    PWA: instalacao e uso offline
