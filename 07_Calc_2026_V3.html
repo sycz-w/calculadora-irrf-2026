@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora IRRF 2026 - Completa</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 700px;
+    margin: 10px auto;
+    padding: 10px;
+    background-color: #f3f4f6;
+    color: #1f2937;
+    font-size: 14px;
+}
+.container {
+    background: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+h1 {
+    color: #1e3a8a;
+    font-size: 1.4rem;
+    text-align: center;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin-bottom: 12px;
+}
+
+.grid-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+    .grid-inputs { grid-template-columns: 1fr 1fr; }
+}
+
+label {
+    display: block;
+    margin-bottom: 3px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+input[type="number"] {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 5px;
+    font-size: 0.9rem;
+}
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.1);
+}
+
+.input-hint {
+    color: #9ca3af;
+    font-size: 0.7rem;
+    margin-top: 2px;
+}
+
+.input-destaque {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.input-destaque.azul {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+}
+
+.input-destaque label {
+    color: white;
+    font-size: 0.85rem;
+}
+
+.input-destaque input {
+    font-size: 1.1rem;
+    padding: 10px;
+    font-weight: bold;
+}
+
+.input-destaque .input-hint {
+    color: rgba(255,255,255,0.75);
+}
+
+.section-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: #6b7280;
+    font-weight: bold;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 4px;
+    margin-top: 14px;
+    margin-bottom: 8px;
+}
+
+.linha {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+}
+.vermelho { color: #dc2626; }
+.verde { color: #059669; }
+.azul { color: #2563eb; }
+
+.total-bruto, .total-liquido {
+    margin-top: 12px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.total-bruto {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+}
+
+.total-liquido {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+}
+
+.valor-gigante {
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.detalhes-calculo {
+    background: #f0f9ff;
+    border: 1px solid #bae6fd;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.tag-regime {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+.tag-legal { background: #dbeafe; color: #1e40af; }
+.tag-simplificado { background: #fef3c7; color: #92400e; }
+
+/* Toggle Switch */
+.toggle-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.toggle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.toggle-title { font-size: 0.95rem; font-weight: 700; }
+
+.toggle-switch {
+    position: relative;
+    width: 50px;
+    height: 26px;
+}
+
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(255,255,255,0.3);
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+input:checked + .toggle-slider { background-color: rgba(255,255,255,0.6); }
+input:checked + .toggle-slider:before { transform: translateX(24px); }
+
+.toggle-status {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    margin-top: 6px;
+}
+
+.toggle-status-text {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.7rem;
+}
+
+.status-on { background: rgba(255,255,255,0.3); }
+.status-off { background: rgba(0,0,0,0.2); }
+
+/* Comparativo visual */
+.comparativo-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.opcao-box {
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.opcao-box.legal { background: #dbeafe; color: #1e40af; }
+.opcao-box.simplificado { background: #fef3c7; color: #92400e; }
+.opcao-box.ativo { border-color: #059669; box-shadow: 0 0 0 2px rgba(5, 150, 105, 0.3); }
+.opcao-box.inativo { opacity: 0.5; }
+
+.opcao-box .valor { font-size: 1rem; font-weight: 700; margin-top: 2px; }
+.opcao-box .label { font-size: 0.7rem; text-transform: uppercase; font-weight: 600; }
+
+.vantagem-tag {
+    display: inline-block;
+    background: #059669;
+    color: white;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+.diferenca-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 6px 10px;
+    border-radius: 5px;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: #065f46;
+}
+
+.box-verificacao {
+    background: #fef3c7;
+    border: 1px solid #fcd34d;
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+}
+
+.box-verificacao .titulo {
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+/* TABS */
+.tabs-container {
+    display: flex;
+    margin-bottom: 12px;
+    background: #e5e7eb;
+    border-radius: 8px;
+    padding: 3px;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tab-btn:hover { background: rgba(255,255,255,0.5); }
+.tab-btn.active { background: white; color: #1e3a8a; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+.tab-btn .emoji { font-size: 1rem; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.detalhes-inss, .box-deducoes {
+    padding: 10px 12px;
+    border-radius: 6px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+}
+
+.detalhes-inss {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.box-deducoes {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.detalhes-inss .titulo, .box-deducoes .titulo {
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+}
+
+.detalhes-inss .titulo { color: #374151; }
+.box-deducoes .titulo { color: #166534; }
+
+/* Grid duas colunas para detalhes */
+.grid-detalhes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+@media (max-width: 500px) {
+    .grid-detalhes { grid-template-columns: 1fr; }
+}
+
+/* ========================================
+   CALCULADORA AVANCADA - FIXA NA BORDA
+   ======================================== */
+.calc-wrapper {
+    position: fixed;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (max-width: 1000px) {
+    .calc-wrapper {
+        right: 5px;
+        top: auto;
+        bottom: 10px;
+        transform: none;
+    }
+}
+
+/* Botao flutuante (minimizado) */
+.calc-fab {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4);
+    transition: all 0.3s ease;
+    animation: calcPulse 2s ease-in-out infinite;
+}
+
+.calc-fab:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(30, 64, 175, 0.5);
+}
+
+@keyframes calcPulse {
+    0%, 100% { box-shadow: 0 4px 15px rgba(30, 64, 175, 0.4); }
+    50% { box-shadow: 0 4px 20px rgba(30, 64, 175, 0.6); }
+}
+
+.calc-fab.hidden { display: none; }
+
+/* Calculadora expandida */
+.calc-simples {
+    width: 260px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: bottom right;
+}
+
+.calc-simples.hidden {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+    position: absolute;
+}
+
+@media (max-width: 1000px) {
+    .calc-simples { width: 240px; }
+}
+
+/* Header */
+.calc-header {
+    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+    color: white;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: default;
+}
+
+.calc-header-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.calc-header-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.calc-header-btn {
+    width: 24px;
+    height: 24px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+}
+
+.calc-header-btn:hover {
+    background: rgba(255,255,255,0.35);
+}
+
+.calc-body {
+    padding: 10px;
+}
+
+/* Memoria badge */
+.calc-mem-badge {
+    display: inline-block;
+    background: #a855f7;
+    color: white;
+    font-size: 0.55rem;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 3px;
+    margin-left: 4px;
+    vertical-align: middle;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.calc-mem-badge.active { opacity: 1; }
+
+/* Display */
+.calc-display {
+    background: #0f172a;
+    color: #10b981;
+    font-family: 'Courier New', monospace;
+    font-size: 1.4rem;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-align: right;
+    margin-bottom: 8px;
+    min-height: 54px;
+    word-break: break-all;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #1e293b;
+}
+
+.calc-display .operacao {
+    font-size: 0.65rem;
+    color: #64748b;
+    display: block;
+    min-height: 14px;
+}
+
+.calc-display .resultado-text {
+    transition: font-size 0.15s ease;
+}
+
+/* Botoes grid */
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+}
+
+.calc-btn {
+    padding: 9px 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.calc-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.15);
+    opacity: 0;
+    transition: opacity 0.15s;
+}
+
+.calc-btn:hover::after { opacity: 1; }
+.calc-btn:active { transform: scale(0.93); }
+
+.calc-btn.numero {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.calc-btn.operador {
+    background: #3b82f6;
+    color: white;
+}
+
+.calc-btn.igual {
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    grid-column: span 2;
+}
+
+.calc-btn.limpar {
+    background: #ef4444;
+    color: white;
+}
+
+.calc-btn.backspace {
+    background: #f59e0b;
+    color: white;
+}
+
+.calc-btn.memoria {
+    background: #a855f7;
+    color: white;
+    font-size: 0.7rem;
+    padding: 7px 4px;
+}
+
+.calc-btn.funcao {
+    background: #0d9488;
+    color: white;
+}
+
+.calc-btn.copiar {
+    background: #6366f1;
+    color: white;
+    font-size: 0.8rem;
+}
+
+/* Separador de secoes */
+.calc-section-sep {
+    height: 1px;
+    background: #e2e8f0;
+    margin: 6px 0;
+}
+
+/* Historico */
+.calc-historico {
+    margin-top: 8px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+}
+
+.calc-historico-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    background: #f1f5f9;
+}
+
+.calc-historico-header h4 {
+    font-size: 0.6rem;
+    color: #64748b;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.calc-historico-clear {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+    color: #94a3b8;
+    padding: 0 2px;
+    transition: color 0.2s;
+}
+
+.calc-historico-clear:hover { color: #ef4444; }
+
+.calc-historico-body {
+    max-height: 70px;
+    overflow-y: auto;
+    padding: 2px 8px;
+}
+
+.calc-historico-item {
+    font-size: 0.65rem;
+    padding: 2px 0;
+    border-bottom: 1px dashed #e5e7eb;
+    color: #475569;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.calc-historico-item:hover { color: #1e40af; }
+.calc-historico-item:last-child { border-bottom: none; }
+
+/* Toast de feedback */
+.calc-toast {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.8);
+    color: #10b981;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10;
+}
+
+.calc-toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora IRRF 2026</h1>
+    <p class="subtitulo">Lei n 15.270/2025 | Portaria MPS/MF n 13/2026</p>
+
+    <!-- TABS -->
+    <div class="tabs-container">
+        <button class="tab-btn active" data-aba="normal">
+            <span class="emoji">&#128202;</span>
+            <span>Bruto &rarr; Liquido</span>
+        </button>
+        <button class="tab-btn" data-aba="reversa">
+            <span class="emoji">&#128260;</span>
+            <span>Liquido &rarr; Bruto</span>
+        </button>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ABA 1: CALCULADORA NORMAL (Bruto -> Liquido) -->
+    <!-- ============================================ -->
+    <div id="aba-normal" class="tab-content active">
+
+        <!-- TOGGLE DO DESCONTO SIMPLIFICADO -->
+        <div class="toggle-container">
+            <div class="toggle-header">
+                <span class="toggle-title">&#128161; Desconto Simplificado</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggleSimplificadoNormal" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="toggle-status">
+                <span id="toggleDescricaoNormal">Desconto fixo de R$ 607,20</span>
+                <span class="toggle-status-text status-on" id="toggleStatusTextNormal">ATIVADO</span>
+            </div>
+        </div>
+
+        <!-- INPUT PRINCIPAL - BRUTO -->
+        <div class="input-destaque azul">
+            <label for="salarioBruto">&#128176; Salario BRUTO (R$):</label>
+            <input type="number" id="salarioBruto" placeholder="Ex: 5000.00" step="0.01" min="0">
+            <div class="input-hint">Seu salario antes dos descontos</div>
+        </div>
+
+        <div class="grid-inputs">
+            <div>
+                <label for="dependentesNormal">Dependentes:</label>
+                <input type="number" id="dependentesNormal" placeholder="0" min="0" value="0">
+                <div class="input-hint">R$ 189,59/dep</div>
+            </div>
+            <div>
+                <label for="pensaoNormal">Pensao (R$):</label>
+                <input type="number" id="pensaoNormal" placeholder="0,00" step="0.01" min="0">
+            </div>
+            <div>
+                <label for="outrasDeducoesNormal">Outras Ded. (R$):</label>
+                <input type="number" id="outrasDeducoesNormal" placeholder="0,00" step="0.01" min="0">
+            </div>
+        </div>
+
+        <!-- RESULTADO PRINCIPAL -->
+        <div class="total-liquido">
+            <span style="font-weight: 600;">&#128176; Salario LIQUIDO</span>
+            <span class="valor-gigante" id="liquidoCalculado">R$ 0,00</span>
+        </div>
+
+        <!-- DETALHES EM GRID -->
+        <div class="grid-detalhes">
+            <div class="detalhes-inss">
+                <div class="titulo">&#128203; INSS</div>
+                <div class="linha">
+                    <span>Bruto</span>
+                    <span id="normalBrutoINSS">R$ 0,00</span>
+                </div>
+                <div class="linha vermelho">
+                    <span>Desconto</span>
+                    <span id="normalDescontoINSS">R$ 0,00</span>
+                </div>
+                <div class="linha" style="font-size: 0.75rem; color: #6b7280;">
+                    <span>Faixa:</span>
+                    <span id="normalFaixaINSS">-</span>
+                </div>
+            </div>
+
+            <div class="box-deducoes">
+                <div class="titulo">&#128221; Deducoes IRRF</div>
+                <div class="linha">
+                    <span>Total Deducoes</span>
+                    <span id="normalTotalDeducoes">R$ 0,00</span>
+                </div>
+                <div class="linha azul">
+                    <span><strong>Base Calculo</strong></span>
+                    <span id="normalBaseIRRF"><strong>R$ 0,00</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="detalhes-calculo">
+            <div class="linha">
+                <span>Regime: <span class="tag-regime tag-simplificado" id="tagRegimeNormal">Simplificado</span></span>
+                <span>Faixa: <span id="normalFaixaIRRF">-</span></span>
+            </div>
+            <div class="linha">
+                <span>Imposto Tabela</span>
+                <span id="normalImpostoPadrao">R$ 0,00</span>
+            </div>
+            <div class="linha verde" id="linhaReducaoNormal" style="display: none;">
+                <span>(-) Reducao Lei 15.270</span>
+                <span id="normalReducaoLei">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho" style="margin-top: 4px; padding-top: 4px; border-top: 1px dashed #bae6fd;">
+                <span><strong>IRRF Final</strong></span>
+                <span id="normalIRRFFinal"><strong>R$ 0,00</strong></span>
+            </div>
+        </div>
+
+        <!-- RESUMO -->
+        <div class="box-verificacao">
+            <div class="titulo">&#128176; Resumo</div>
+            <div class="linha">
+                <span>Bruto</span>
+                <span id="resumoBruto">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho">
+                <span>(-) INSS</span>
+                <span id="resumoINSS">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho">
+                <span>(-) IRRF</span>
+                <span id="resumoIRRF">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho" id="resumoLinhaPensao" style="display: none;">
+                <span>(-) Pensao</span>
+                <span id="resumoPensao">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho" id="resumoLinhaOutras" style="display: none;">
+                <span>(-) Outras</span>
+                <span id="resumoOutras">R$ 0,00</span>
+            </div>
+            <div class="linha verde" style="margin-top: 6px; padding-top: 6px; border-top: 2px solid #fcd34d;">
+                <span><strong>LIQUIDO</strong></span>
+                <span style="font-weight: 800; font-size: 1.05rem;" id="resumoLiquido">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- COMPARATIVO -->
+        <div class="section-title">Comparativo de Regimes</div>
+
+        <div class="comparativo-visual">
+            <div class="opcao-box legal" id="boxLegalNormal">
+                <div class="label">Deducoes Legais</div>
+                <div class="valor" id="valLegalNormal">R$ 0,00</div>
+                <span class="vantagem-tag" id="tagVantagemLegalNormal" style="display:none;">MELHOR</span>
+            </div>
+            <div class="opcao-box simplificado" id="boxSimplificadoNormal">
+                <div class="label">Simplificado</div>
+                <div class="valor" id="valSimplesNormal">R$ 0,00</div>
+                <span class="vantagem-tag" id="tagVantagemSimplesNormal" style="display:none;">MELHOR</span>
+            </div>
+        </div>
+
+        <div class="diferenca-box" id="diferencaBoxNormal">
+            <span id="diferencaTextoNormal">-</span>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- ABA 2: CALCULADORA REVERSA (Liquido -> Bruto) -->
+    <!-- ============================================ -->
+    <div id="aba-reversa" class="tab-content">
+
+        <!-- TOGGLE DO DESCONTO SIMPLIFICADO -->
+        <div class="toggle-container">
+            <div class="toggle-header">
+                <span class="toggle-title">&#128161; Desconto Simplificado</span>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="toggleSimplificado" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="toggle-status">
+                <span id="toggleDescricao">Desconto fixo de R$ 607,20</span>
+                <span class="toggle-status-text status-on" id="toggleStatusText">ATIVADO</span>
+            </div>
+        </div>
+
+        <!-- INPUT PRINCIPAL - LIQUIDO DESEJADO -->
+        <div class="input-destaque">
+            <label for="liquidoDesejado">&#128176; Valor LIQUIDO Desejado (R$):</label>
+            <input type="number" id="liquidoDesejado" placeholder="Ex: 4500.00" step="0.01" min="0">
+            <div class="input-hint">Quanto voce quer receber na conta</div>
+        </div>
+
+        <div class="grid-inputs">
+            <div>
+                <label for="dependentes">Dependentes:</label>
+                <input type="number" id="dependentes" placeholder="0" min="0" value="0">
+                <div class="input-hint">R$ 189,59/dep</div>
+            </div>
+            <div>
+                <label for="pensao">Pensao (R$):</label>
+                <input type="number" id="pensao" placeholder="0,00" step="0.01" min="0">
+            </div>
+            <div>
+                <label for="outrasDeducoes">Outras Ded. (R$):</label>
+                <input type="number" id="outrasDeducoes" placeholder="0,00" step="0.01" min="0">
+            </div>
+        </div>
+
+        <!-- RESULTADO PRINCIPAL -->
+        <div class="total-bruto">
+            <span style="font-weight: 600;">&#128202; Salario BRUTO Necessario</span>
+            <span class="valor-gigante" id="brutoCalculado">R$ 0,00</span>
+        </div>
+
+        <!-- VERIFICACAO -->
+        <div class="box-verificacao">
+            <div class="titulo">&#9989; Conferencia</div>
+            <div class="linha">
+                <span>Bruto Calculado</span>
+                <span id="verificaBruto">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho">
+                <span>(-) INSS</span>
+                <span id="verificaINSS">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho">
+                <span>(-) IRRF</span>
+                <span id="verificaIRRF">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho" id="verificaLinhaPensao" style="display: none;">
+                <span>(-) Pensao</span>
+                <span id="verificaPensao">R$ 0,00</span>
+            </div>
+            <div class="linha vermelho" id="verificaLinhaOutras" style="display: none;">
+                <span>(-) Outras</span>
+                <span id="verificaOutras">R$ 0,00</span>
+            </div>
+            <div class="linha verde" style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #d1d5db;">
+                <span><strong>Liquido</strong></span>
+                <span style="font-weight: 700;" id="verificaLiquido">R$ 0,00</span>
+            </div>
+            <div class="linha" style="margin-top: 4px;">
+                <span>Diferenca</span>
+                <span id="verificaDiferenca">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- DETALHES -->
+        <div class="detalhes-calculo">
+            <div class="linha">
+                <span>Regime: <span class="tag-regime tag-simplificado" id="tagRegime">Simplificado</span></span>
+                <span>Base: <span id="baseCalculo">R$ 0,00</span></span>
+            </div>
+            <div class="linha">
+                <span>INSS: <span id="faixaINSS">-</span></span>
+                <span>IRRF: <span id="faixaIRRF">-</span></span>
+            </div>
+            <div class="linha verde" id="linhaReducao" style="display: none;">
+                <span>Reducao Lei 15.270</span>
+                <span id="valorReducao">R$ 0,00</span>
+            </div>
+        </div>
+
+        <!-- COMPARATIVO -->
+        <div class="section-title">Comparativo de Regimes</div>
+
+        <div class="comparativo-visual">
+            <div class="opcao-box legal" id="boxLegal">
+                <div class="label">Deducoes Legais</div>
+                <div class="valor" id="valLegalVisual">R$ 0,00</div>
+                <span class="vantagem-tag" id="tagVantagemLegal" style="display:none;">MELHOR</span>
+            </div>
+            <div class="opcao-box simplificado" id="boxSimplificado">
+                <div class="label">Simplificado</div>
+                <div class="valor" id="valSimplesVisual">R$ 0,00</div>
+                <span class="vantagem-tag" id="tagVantagemSimples" style="display:none;">MELHOR</span>
+            </div>
+        </div>
+
+        <div class="diferenca-box" id="diferencaBox">
+            <span id="diferencaTexto">-</span>
+        </div>
+    </div>
+</div>
+
+
+<script>
+/* ========================================
+   CONFIGURACOES - Tabelas 2025/2026
+   ======================================== */
+var CONFIG = {
+    INSS: {
+        faixas: [
+            { max: 1621.00, aliquota: 0.075, nome: "1a (7,5%)" },
+            { max: 2902.84, aliquota: 0.09,   nome: "2a (9%)" },
+            { max: 4354.27, aliquota: 0.12,   nome: "3a (12%)" },
+            { max: 8475.55, aliquota: 0.14,   nome: "4a (14%)" }
+        ],
+        teto: 988.09
+    },
+    IRRF: {
+        deducaoDependente: 189.59,
+        descontoSimplificado: 607.20,
+        faixas: [
+            { max: 2428.80, aliquota: 0.00,  deducao: 0,      nome: "Isento" },
+            { max: 2826.65, aliquota: 0.075, deducao: 182.16, nome: "7,5%" },
+            { max: 3751.05, aliquota: 0.15,  deducao: 394.16, nome: "15%" },
+            { max: 4664.68, aliquota: 0.225, deducao: 675.49, nome: "22,5%" },
+            { max: 1e99,    aliquota: 0.275, deducao: 908.73, nome: "27,5%" }
+        ]
+    },
+    LEI_NOVA: {
+        limiteIsencao: 5000.00,
+        limiteTransicao: 7350.00,
+        constanteA: 978.62,
+        constanteB: 0.133145
+    }
+};
+
+var fmt = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+function _el(id) { return document.getElementById(id); }
+function _getVal(id) {
+    var v = parseFloat(_el(id).value);
+    return isNaN(v) ? 0 : Math.max(0, v);
+}
+
+/* ========================================
+   TROCA DE ABAS
+   ======================================== */
+var tabBtns = document.querySelectorAll('.tab-btn');
+for (var i = 0; i < tabBtns.length; i++) {
+    tabBtns[i].addEventListener('click', function(evt) {
+        var aba = this.getAttribute('data-aba');
+        for (var j = 0; j < tabBtns.length; j++) { tabBtns[j].classList.remove('active'); }
+        this.classList.add('active');
+        var contents = document.querySelectorAll('.tab-content');
+        for (var k = 0; k < contents.length; k++) { contents[k].classList.remove('active'); }
+        _el('aba-' + aba).classList.add('active');
+    });
+}
+
+/* ========================================
+   CALCULOS
+   ======================================== */
+function calcularINSS(bruto) {
+    var desconto = 0, valorRestante = bruto, limiteAnterior = 0, faixaAtingida = "";
+    for (var i = 0; i < CONFIG.INSS.faixas.length; i++) {
+        var faixa = CONFIG.INSS.faixas[i];
+        if (valorRestante <= 0) break;
+        var base = Math.min(valorRestante, faixa.max - limiteAnterior);
+        desconto += base * faixa.aliquota;
+        valorRestante -= base;
+        limiteAnterior = faixa.max;
+        if (bruto <= faixa.max) { faixaAtingida = faixa.nome; break; }
+    }
+    var final = Math.min(desconto, CONFIG.INSS.teto);
+    return { valor: final, faixa: bruto > CONFIG.INSS.faixas[3].max ? "Teto" : faixaAtingida };
+}
+
+function calcularTabelaPadrao(base) {
+    for (var i = 0; i < CONFIG.IRRF.faixas.length; i++) {
+        var f = CONFIG.IRRF.faixas[i];
+        if (base <= f.max) {
+            return { valor: Math.max(0, (base * f.aliquota) - f.deducao), faixa: f.nome };
+        }
+    }
+    var u = CONFIG.IRRF.faixas[CONFIG.IRRF.faixas.length - 1];
+    return { valor: Math.max(0, (base * u.aliquota) - u.deducao), faixa: u.nome };
+}
+
+function calcularReducaoLeiNova(bruto, impostoPadrao) {
+    var limiteIsencao = CONFIG.LEI_NOVA.limiteIsencao;
+    var limiteTransicao = CONFIG.LEI_NOVA.limiteTransicao;
+    var constanteA = CONFIG.LEI_NOVA.constanteA;
+    var constanteB = CONFIG.LEI_NOVA.constanteB;
+    if (bruto <= limiteIsencao) return { reducao: impostoPadrao, irrfFinal: 0, tipo: 'isento' };
+    if (bruto <= limiteTransicao) {
+        var reducao = Math.max(0, constanteA - (constanteB * bruto));
+        return { reducao: reducao, irrfFinal: Math.max(0, impostoPadrao - reducao), tipo: 'transicao' };
+    }
+    return { reducao: 0, irrfFinal: impostoPadrao, tipo: 'normal' };
+}
+
+function calcularLiquido(bruto, dep, pensao, outras, simplificado) {
+    var inss = calcularINSS(bruto);
+    var dedLegal = inss.valor + (dep * CONFIG.IRRF.deducaoDependente) + pensao + outras;
+    var baseFinal = simplificado ? Math.max(0, bruto - CONFIG.IRRF.descontoSimplificado) : Math.max(0, bruto - dedLegal);
+    var imp = calcularTabelaPadrao(baseFinal);
+    var lei = calcularReducaoLeiNova(bruto, imp.valor);
+    return {
+        liquido: bruto - inss.valor - lei.irrfFinal - pensao - outras,
+        inss: inss,
+        irrfFinal: lei.irrfFinal,
+        reducao: lei.reducao,
+        tipoReducao: lei.tipo,
+        baseFinal: baseFinal,
+        impostoPadrao: imp,
+        deducaoLegalTotal: dedLegal
+    };
+}
+
+function calcularBrutoNecessario(liquidoDesejado, dep, pensao, outras, simplificado) {
+    var min = liquidoDesejado, max = liquidoDesejado * 2 + 10000;
+    for (var i = 0; i < 100 && max - min > 0.01; i++) {
+        var meio = (min + max) / 2;
+        if (calcularLiquido(meio, dep, pensao, outras, simplificado).liquido < liquidoDesejado) min = meio;
+        else max = meio;
+    }
+    return Math.ceil((min + max) / 2 * 100) / 100;
+}
+
+/* ========================================
+   ATUALIZACOES DE INTERFACE
+   ======================================== */
+function atualizarToggle(prefix) {
+    var ativado = _el('toggleSimplificado' + prefix).checked;
+    var st = _el('toggleStatusText' + prefix);
+    st.textContent = ativado ? 'ATIVADO' : 'DESATIVADO';
+    st.className = 'toggle-status-text ' + (ativado ? 'status-on' : 'status-off');
+    _el('toggleDescricao' + prefix).textContent = ativado ? 'Desconto fixo de R$ 607,20' : 'INSS + Dependentes + Pensao';
+}
+
+function atualizarNormal() {
+    try {
+        atualizarToggle('Normal');
+        var bruto = _getVal('salarioBruto');
+        var dep = parseInt(_el('dependentesNormal').value) || 0;
+        var pensao = _getVal('pensaoNormal');
+        var outras = _getVal('outrasDeducoesNormal');
+        var simp = _el('toggleSimplificadoNormal').checked;
+
+        if (bruto <= 0) { _el('liquidoCalculado').textContent = 'R$ 0,00'; return; }
+
+        var r = calcularLiquido(bruto, dep, pensao, outras, simp);
+        var rLegal = calcularLiquido(bruto, dep, pensao, outras, false);
+        var rSimp = calcularLiquido(bruto, dep, pensao, outras, true);
+        var simpMelhor = rSimp.liquido > rLegal.liquido;
+
+        _el('liquidoCalculado').textContent = fmt.format(r.liquido);
+        _el('normalBrutoINSS').textContent = fmt.format(bruto);
+        _el('normalDescontoINSS').textContent = fmt.format(r.inss.valor);
+        _el('normalFaixaINSS').textContent = r.inss.faixa;
+
+        var totalDed = simp ? CONFIG.IRRF.descontoSimplificado : r.deducaoLegalTotal;
+        _el('normalTotalDeducoes').textContent = fmt.format(totalDed);
+        _el('normalBaseIRRF').innerHTML = '<strong>' + fmt.format(r.baseFinal) + '</strong>';
+
+        var tag = _el('tagRegimeNormal');
+        tag.textContent = simp ? 'Simplificado' : 'Legais';
+        tag.className = 'tag-regime ' + (simp ? 'tag-simplificado' : 'tag-legal');
+
+        _el('normalFaixaIRRF').textContent = r.impostoPadrao.faixa;
+        _el('normalImpostoPadrao').textContent = r.impostoPadrao.valor === 0 ? 'ISENTO' : fmt.format(r.impostoPadrao.valor);
+
+        _el('linhaReducaoNormal').style.display = r.tipoReducao !== 'normal' && r.reducao > 0 ? 'flex' : 'none';
+        _el('normalReducaoLei').textContent = fmt.format(r.reducao);
+        _el('normalIRRFFinal').innerHTML = r.irrfFinal === 0 ? '<strong>ISENTO</strong>' : '<strong>' + fmt.format(r.irrfFinal) + '</strong>';
+
+        _el('resumoBruto').textContent = fmt.format(bruto);
+        _el('resumoINSS').textContent = fmt.format(r.inss.valor);
+        _el('resumoIRRF').textContent = r.irrfFinal === 0 ? 'ISENTO' : fmt.format(r.irrfFinal);
+        _el('resumoLinhaPensao').style.display = pensao > 0 ? 'flex' : 'none';
+        _el('resumoPensao').textContent = fmt.format(pensao);
+        _el('resumoLinhaOutras').style.display = outras > 0 ? 'flex' : 'none';
+        _el('resumoOutras').textContent = fmt.format(outras);
+        _el('resumoLiquido').textContent = fmt.format(r.liquido);
+
+        _el('valLegalNormal').textContent = fmt.format(rLegal.liquido);
+        _el('valSimplesNormal').textContent = fmt.format(rSimp.liquido);
+        _el('tagVantagemLegalNormal').style.display = !simpMelhor ? 'inline-block' : 'none';
+        _el('tagVantagemSimplesNormal').style.display = simpMelhor ? 'inline-block' : 'none';
+
+        _el('boxLegalNormal').classList.remove('ativo', 'inativo');
+        _el('boxSimplificadoNormal').classList.remove('ativo', 'inativo');
+        _el(simp ? 'boxSimplificadoNormal' : 'boxLegalNormal').classList.add('ativo');
+        _el(simp ? 'boxLegalNormal' : 'boxSimplificadoNormal').classList.add('inativo');
+
+        var diff = Math.abs(rSimp.liquido - rLegal.liquido);
+        if (diff < 0.01) _el('diferencaTextoNormal').textContent = 'Ambos os regimes iguais';
+        else {
+            var melhor = simpMelhor ? 'Simplificado' : 'Legais';
+            var usandoMelhor = (simp && simpMelhor) || (!simp && !simpMelhor);
+            _el('diferencaTextoNormal').innerHTML = usandoMelhor
+                ? '&#9989; Usando o melhor! (' + melhor + ' +' + fmt.format(diff) + ')'
+                : '&#9888; ' + melhor + ' seria +' + fmt.format(diff);
+        }
+    } catch(e) {
+        console.error('Erro atualizarNormal:', e);
+    }
+}
+
+function atualizar() {
+    try {
+        atualizarToggle('');
+        var liqDes = _getVal('liquidoDesejado');
+        var dep = parseInt(_el('dependentes').value) || 0;
+        var pensao = _getVal('pensao');
+        var outras = _getVal('outrasDeducoes');
+        var simp = _el('toggleSimplificado').checked;
+
+        if (liqDes <= 0) {
+            var ids = ['brutoCalculado','verificaBruto','verificaINSS','verificaIRRF','verificaLiquido','verificaDiferenca'];
+            for (var i = 0; i < ids.length; i++) _el(ids[i]).textContent = 'R$ 0,00';
+            return;
+        }
+
+        var bruto = calcularBrutoNecessario(liqDes, dep, pensao, outras, simp);
+        var r = calcularLiquido(bruto, dep, pensao, outras, simp);
+        var diff = r.liquido - liqDes;
+        var rLegal = calcularLiquido(bruto, dep, pensao, outras, false);
+        var rSimp = calcularLiquido(bruto, dep, pensao, outras, true);
+        var simpMelhor = rSimp.liquido > rLegal.liquido;
+
+        _el('brutoCalculado').textContent = fmt.format(bruto);
+        _el('verificaBruto').textContent = fmt.format(bruto);
+        _el('verificaINSS').textContent = fmt.format(r.inss.valor);
+        _el('verificaIRRF').textContent = r.irrfFinal === 0 ? 'ISENTO' : fmt.format(r.irrfFinal);
+        _el('verificaLiquido').textContent = fmt.format(r.liquido);
+
+        _el('verificaLinhaPensao').style.display = pensao > 0 ? 'flex' : 'none';
+        _el('verificaPensao').textContent = fmt.format(pensao);
+        _el('verificaLinhaOutras').style.display = outras > 0 ? 'flex' : 'none';
+        _el('verificaOutras').textContent = fmt.format(outras);
+
+        var dEl = _el('verificaDiferenca');
+        if (Math.abs(diff) < 0.02) { dEl.textContent = 'OK - Exato!'; dEl.style.color = '#059669'; }
+        else { dEl.textContent = (diff >= 0 ? '+' : '') + fmt.format(diff); dEl.style.color = diff >= 0 ? '#059669' : '#dc2626'; }
+
+        var tag = _el('tagRegime');
+        tag.textContent = simp ? 'Simplificado' : 'Legais';
+        tag.className = 'tag-regime ' + (simp ? 'tag-simplificado' : 'tag-legal');
+
+        _el('baseCalculo').textContent = fmt.format(r.baseFinal);
+        _el('faixaINSS').textContent = r.inss.faixa;
+        _el('faixaIRRF').textContent = r.impostoPadrao.faixa;
+
+        _el('linhaReducao').style.display = r.tipoReducao !== 'normal' && r.reducao > 0 ? 'flex' : 'none';
+        _el('valorReducao').textContent = fmt.format(r.reducao);
+
+        _el('valLegalVisual').textContent = fmt.format(rLegal.liquido);
+        _el('valSimplesVisual').textContent = fmt.format(rSimp.liquido);
+        _el('tagVantagemLegal').style.display = !simpMelhor ? 'inline-block' : 'none';
+        _el('tagVantagemSimples').style.display = simpMelhor ? 'inline-block' : 'none';
+
+        _el('boxLegal').classList.remove('ativo', 'inativo');
+        _el('boxSimplificado').classList.remove('ativo', 'inativo');
+        _el(simp ? 'boxSimplificado' : 'boxLegal').classList.add('ativo');
+        _el(simp ? 'boxLegal' : 'boxSimplificado').classList.add('inativo');
+
+        var diffReg = Math.abs(rSimp.liquido - rLegal.liquido);
+        if (diffReg < 0.01) _el('diferencaTexto').textContent = 'Ambos os regimes iguais';
+        else {
+            var melhor = simpMelhor ? 'Simplificado' : 'Legais';
+            var usandoMelhor = (simp && simpMelhor) || (!simp && !simpMelhor);
+            _el('diferencaTexto').innerHTML = usandoMelhor
+                ? '&#9989; Usando o melhor! (' + melhor + ' +' + fmt.format(diffReg) + ')'
+                : '&#9888; ' + melhor + ' seria +' + fmt.format(diffReg);
+        }
+    } catch(e) {
+        console.error('Erro atualizar:', e);
+    }
+}
+
+/* ========================================
+   EVENTOS
+   ======================================== */
+var idsNormal = ['salarioBruto','dependentesNormal','pensaoNormal','outrasDeducoesNormal'];
+for (var n = 0; n < idsNormal.length; n++) {
+    (function(id) {
+        var el = _el(id);
+        if (el) {
+            el.addEventListener('input', atualizarNormal);
+            el.addEventListener('change', atualizarNormal);
+            el.addEventListener('keyup', atualizarNormal);
+        }
+    })(idsNormal[n]);
+}
+var toggleNormal = _el('toggleSimplificadoNormal');
+if (toggleNormal) {
+    toggleNormal.addEventListener('change', atualizarNormal);
+    toggleNormal.addEventListener('click', atualizarNormal);
+}
+
+var idsReversa = ['liquidoDesejado','dependentes','pensao','outrasDeducoes'];
+for (var r = 0; r < idsReversa.length; r++) {
+    (function(id) {
+        var el = _el(id);
+        if (el) {
+            el.addEventListener('input', atualizar);
+            el.addEventListener('change', atualizar);
+            el.addEventListener('keyup', atualizar);
+        }
+    })(idsReversa[r]);
+}
+var toggleReversa = _el('toggleSimplificado');
+if (toggleReversa) {
+    toggleReversa.addEventListener('change', atualizar);
+    toggleReversa.addEventListener('click', atualizar);
+}
+
+atualizarNormal();
+atualizar();
+</script>
+
+<!-- CALCULADORA AVANCADA - FIXA NA BORDA -->
+<div class="calc-wrapper" id="calcWrapper">
+    <!-- Botao flutuante (minimizado) -->
+    <button class="calc-fab hidden" id="calcFab" title="Abrir Calculadora">&#128290;</button>
+
+    <!-- Calculadora expandida -->
+    <div class="calc-simples" id="calcPanel">
+        <!-- Header -->
+        <div class="calc-header">
+            <span class="calc-header-title">
+                &#128290; Calculadora
+                <span class="calc-mem-badge" id="calcMemBadge">M</span>
+            </span>
+            <div class="calc-header-actions">
+                <button class="calc-header-btn" id="btnMin" title="Minimizar">&#9472;</button>
+            </div>
+        </div>
+
+        <div class="calc-body">
+            <!-- Display -->
+            <div class="calc-display" id="calcDisplayBox">
+                <span class="operacao" id="calcOperacao"></span>
+                <span class="resultado-text" id="calcResultado">0</span>
+                <div class="calc-toast" id="calcToast">Copiado!</div>
+            </div>
+
+            <!-- Memoria -->
+            <div class="calc-buttons" style="margin-bottom: 4px;">
+                <button class="calc-btn memoria" data-mem="MC" title="Limpar Memoria">MC</button>
+                <button class="calc-btn memoria" data-mem="MR" title="Recuperar Memoria">MR</button>
+                <button class="calc-btn memoria" data-mem="M+" title="Adicionar a Memoria">M+</button>
+                <button class="calc-btn memoria" data-mem="M-" title="Subtrair da Memoria">M-</button>
+            </div>
+
+            <div class="calc-section-sep"></div>
+
+            <!-- Funcoes + Limpeza -->
+            <div class="calc-buttons">
+                <button class="calc-btn limpar" data-ac="C">C</button>
+                <button class="calc-btn backspace" data-ac="BS">&#9003;</button>
+                <button class="calc-btn funcao" data-ac="RAIZ" title="Raiz Quadrada">&#8730;</button>
+                <button class="calc-btn operador" data-op="/">&divide;</button>
+
+                <button class="calc-btn numero" data-num="7">7</button>
+                <button class="calc-btn numero" data-num="8">8</button>
+                <button class="calc-btn numero" data-num="9">9</button>
+                <button class="calc-btn operador" data-op="*">&times;</button>
+
+                <button class="calc-btn numero" data-num="4">4</button>
+                <button class="calc-btn numero" data-num="5">5</button>
+                <button class="calc-btn numero" data-num="6">6</button>
+                <button class="calc-btn operador" data-op="-">&minus;</button>
+
+                <button class="calc-btn numero" data-num="1">1</button>
+                <button class="calc-btn numero" data-num="2">2</button>
+                <button class="calc-btn numero" data-num="3">3</button>
+                <button class="calc-btn operador" data-op="+">+</button>
+
+                <button class="calc-btn funcao" data-ac="SINAL" title="Inverter Sinal">+/-</button>
+                <button class="calc-btn numero" data-num="0">0</button>
+                <button class="calc-btn numero" data-num=".">,</button>
+                <button class="calc-btn operador" data-op="%">%</button>
+            </div>
+
+            <div class="calc-buttons" style="margin-top: 4px;">
+                <button class="calc-btn copiar" data-ac="COPY" title="Copiar Resultado">&#128203;</button>
+                <button class="calc-btn igual" data-ac="IGUAL" style="grid-column: span 3;">=</button>
+            </div>
+
+            <!-- Historico -->
+            <div class="calc-historico">
+                <div class="calc-historico-header">
+                    <h4>&#128220; Historico</h4>
+                    <button class="calc-historico-clear" id="btnLimparHist" title="Limpar Historico">&#128465;</button>
+                </div>
+                <div class="calc-historico-body" id="calcHistorico">
+                    <div class="calc-historico-item" style="color: #94a3b8;">Nenhum calculo</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ========================================
+   CALCULADORA AVANCADA - LOGICA
+   ======================================== */
+var calcDisplay = '0';
+var calcPrimeiroNumero = null;
+var calcOperadorAtual = null;
+var calcNovoNumero = true;
+var calcHistoricoLista = [];
+var calcMemoriaValor = 0;
+
+// ---- Minimizar / Maximizar ----
+function calcMinimizar() {
+    _el('calcPanel').classList.add('hidden');
+    _el('calcFab').classList.remove('hidden');
+    try { localStorage.setItem('calcMinimizada', 'true'); } catch(e) {}
+}
+
+function calcMaximizar() {
+    _el('calcFab').classList.add('hidden');
+    _el('calcPanel').classList.remove('hidden');
+    try { localStorage.setItem('calcMinimizada', 'false'); } catch(e) {}
+}
+
+_el('calcFab').addEventListener('click', calcMaximizar);
+_el('btnMin').addEventListener('click', calcMinimizar);
+
+// Restaurar estado ao carregar
+(function() {
+    try {
+        if (localStorage.getItem('calcMinimizada') === 'true') {
+            calcMinimizar();
+        }
+    } catch(e) {}
+})();
+
+// ---- Formatacao do display ----
+function calcFormatarDisplay(valor) {
+    if (valor === 'Erro' || valor === 'NaN' || valor === 'Infinity') return valor;
+    var num = parseFloat(valor);
+    if (isNaN(num)) return valor;
+    if (Number.isInteger(num) && Math.abs(num) < 1e15) {
+        return num.toLocaleString('pt-BR');
+    }
+    if (valor.indexOf('.') >= 0) {
+        var partes = valor.split('.');
+        var inteiro = parseInt(partes[0]).toLocaleString('pt-BR');
+        return inteiro + ',' + partes[1];
+    }
+    return num.toLocaleString('pt-BR', { maximumFractionDigits: 10 });
+}
+
+function calcAdaptarFonte() {
+    var el = _el('calcResultado');
+    var texto = el.textContent;
+    if (texto.length > 14) el.style.fontSize = '0.9rem';
+    else if (texto.length > 10) el.style.fontSize = '1.1rem';
+    else el.style.fontSize = '1.4rem';
+}
+
+function calcAtualizarDisplay() {
+    var elRes = _el('calcResultado');
+    elRes.textContent = calcFormatarDisplay(calcDisplay);
+    calcAdaptarFonte();
+
+    var opTexto = '';
+    if (calcPrimeiroNumero !== null && calcOperadorAtual) {
+        var opSimbolos = { '+': '+', '-': '-', '*': 'x', '/': '/', '%': '%' };
+        opTexto = calcFormatarDisplay(String(calcPrimeiroNumero)) + ' ' + (opSimbolos[calcOperadorAtual] || calcOperadorAtual);
+    }
+    _el('calcOperacao').textContent = opTexto;
+}
+
+// ---- Memoria ----
+function calcAtualizarMemBadge() {
+    var badge = _el('calcMemBadge');
+    if (calcMemoriaValor !== 0) badge.classList.add('active');
+    else badge.classList.remove('active');
+}
+
+function calcMemoria(acao) {
+    var valorAtual = parseFloat(calcDisplay) || 0;
+    switch (acao) {
+        case 'MC':
+            calcMemoriaValor = 0;
+            calcMostrarToast('Memoria limpa');
+            break;
+        case 'MR':
+            calcDisplay = String(calcMemoriaValor);
+            calcNovoNumero = true;
+            calcAtualizarDisplay();
+            calcMostrarToast('M = ' + calcFormatarDisplay(String(calcMemoriaValor)));
+            break;
+        case 'M+':
+            calcMemoriaValor += valorAtual;
+            calcNovoNumero = true;
+            calcMostrarToast('M+ ' + calcFormatarDisplay(String(valorAtual)));
+            break;
+        case 'M-':
+            calcMemoriaValor -= valorAtual;
+            calcNovoNumero = true;
+            calcMostrarToast('M- ' + calcFormatarDisplay(String(valorAtual)));
+            break;
+    }
+    calcAtualizarMemBadge();
+}
+
+// ---- Funcoes avancadas ----
+function calcRaiz() {
+    var valor = parseFloat(calcDisplay);
+    if (valor < 0) {
+        calcDisplay = 'Erro';
+        calcMostrarToast('Raiz de negativo');
+    } else {
+        var resultado = Math.sqrt(valor);
+        calcHistoricoLista.unshift('&#8730;' + valor + ' = ' + (Math.round(resultado * 1e9) / 1e9));
+        if (calcHistoricoLista.length > 15) calcHistoricoLista.pop();
+        calcAtualizarHistorico();
+        calcDisplay = String(Math.round(resultado * 1e9) / 1e9);
+    }
+    calcNovoNumero = true;
+    calcAtualizarDisplay();
+}
+
+function calcInverterSinal() {
+    if (calcDisplay === '0' || calcDisplay === 'Erro') return;
+    if (calcDisplay.charAt(0) === '-') calcDisplay = calcDisplay.substring(1);
+    else calcDisplay = '-' + calcDisplay;
+    calcAtualizarDisplay();
+}
+
+function calcCopiar() {
+    var valor = calcDisplay === 'Erro' ? '' : calcDisplay;
+    if (navigator.clipboard) {
+        navigator.clipboard.writeText(valor).then(function() { calcMostrarToast('Copiado!'); });
+    } else {
+        var ta = document.createElement('textarea');
+        ta.value = valor;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        calcMostrarToast('Copiado!');
+    }
+}
+
+function calcMostrarToast(msg) {
+    var toast = _el('calcToast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(function() { toast.classList.remove('show'); }, 1200);
+}
+
+// ---- Operacoes basicas ----
+function calcNumero(num) {
+    if (calcDisplay === 'Erro') calcDisplay = '0';
+    if (calcNovoNumero) {
+        calcDisplay = num === '.' ? '0.' : num;
+        calcNovoNumero = false;
+    } else {
+        if (num === '.' && calcDisplay.indexOf('.') >= 0) return;
+        if (calcDisplay.length >= 16) return;
+        calcDisplay += num;
+    }
+    calcAtualizarDisplay();
+}
+
+function calcOperador(op) {
+    if (calcDisplay === 'Erro') return;
+    if (calcPrimeiroNumero !== null && !calcNovoNumero) calcIgual();
+    calcPrimeiroNumero = parseFloat(calcDisplay);
+    calcOperadorAtual = op;
+    calcNovoNumero = true;
+    calcAtualizarDisplay();
+}
+
+function calcIgual() {
+    if (calcPrimeiroNumero === null || calcOperadorAtual === null) return;
+    var segundoNumero = parseFloat(calcDisplay);
+    var resultado;
+    var opSimbolos = { '+': '+', '-': '-', '*': 'x', '/': '/', '%': '%' };
+    var operacaoTexto = calcFormatarDisplay(String(calcPrimeiroNumero)) + ' ' + opSimbolos[calcOperadorAtual] + ' ' + calcFormatarDisplay(String(segundoNumero));
+
+    switch (calcOperadorAtual) {
+        case '+': resultado = calcPrimeiroNumero + segundoNumero; break;
+        case '-': resultado = calcPrimeiroNumero - segundoNumero; break;
+        case '*': resultado = calcPrimeiroNumero * segundoNumero; break;
+        case '/': resultado = segundoNumero !== 0 ? calcPrimeiroNumero / segundoNumero : 'Erro'; break;
+        case '%': resultado = calcPrimeiroNumero * (segundoNumero / 100); break;
+        default: resultado = segundoNumero;
+    }
+
+    if (resultado !== 'Erro') {
+        resultado = Math.round(resultado * 1e9) / 1e9;
+        if (!isFinite(resultado)) resultado = 'Erro';
+    }
+
+    if (resultado !== 'Erro') {
+        calcHistoricoLista.unshift(operacaoTexto + ' = ' + calcFormatarDisplay(String(resultado)));
+        if (calcHistoricoLista.length > 15) calcHistoricoLista.pop();
+        calcAtualizarHistorico();
+    }
+
+    calcDisplay = String(resultado);
+    calcPrimeiroNumero = null;
+    calcOperadorAtual = null;
+    calcNovoNumero = true;
+    calcAtualizarDisplay();
+}
+
+function calcLimpar() {
+    calcDisplay = '0';
+    calcPrimeiroNumero = null;
+    calcOperadorAtual = null;
+    calcNovoNumero = true;
+    calcAtualizarDisplay();
+}
+
+function calcBackspace() {
+    if (calcDisplay === 'Erro') { calcLimpar(); return; }
+    if (calcDisplay.length > 1) calcDisplay = calcDisplay.slice(0, -1);
+    else { calcDisplay = '0'; calcNovoNumero = true; }
+    calcAtualizarDisplay();
+}
+
+// ---- Historico ----
+function calcAtualizarHistorico() {
+    var container = _el('calcHistorico');
+    if (calcHistoricoLista.length === 0) {
+        container.innerHTML = '<div class="calc-historico-item" style="color: #94a3b8;">Nenhum calculo</div>';
+    } else {
+        var html = '';
+        for (var i = 0; i < calcHistoricoLista.length; i++) {
+            html += '<div class="calc-historico-item" data-hist="' + i + '" title="Clique para usar o resultado">' + calcHistoricoLista[i] + '</div>';
+        }
+        container.innerHTML = html;
+    }
+}
+
+function calcUsarHistorico(index) {
+    var item = calcHistoricoLista[index];
+    var match = item.match(/= (.+)$/);
+    if (match) {
+        calcDisplay = match[1].replace(/\./g, '').replace(',', '.');
+        calcNovoNumero = true;
+        calcAtualizarDisplay();
+    }
+}
+
+function calcLimparHistorico() {
+    calcHistoricoLista = [];
+    calcAtualizarHistorico();
+    calcMostrarToast('Historico limpo');
+}
+
+_el('btnLimparHist').addEventListener('click', calcLimparHistorico);
+
+// Delegacao de eventos para historico
+_el('calcHistorico').addEventListener('click', function(e) {
+    var item = e.target.closest('[data-hist]');
+    if (item) calcUsarHistorico(parseInt(item.getAttribute('data-hist')));
+});
+
+// Delegacao de eventos para botoes da calculadora
+_el('calcPanel').addEventListener('click', function(e) {
+    var btn = e.target.closest('.calc-btn');
+    if (!btn) return;
+
+    if (btn.hasAttribute('data-num')) calcNumero(btn.getAttribute('data-num'));
+    else if (btn.hasAttribute('data-op')) calcOperador(btn.getAttribute('data-op'));
+    else if (btn.hasAttribute('data-mem')) calcMemoria(btn.getAttribute('data-mem'));
+    else if (btn.hasAttribute('data-ac')) {
+        var ac = btn.getAttribute('data-ac');
+        switch(ac) {
+            case 'C': calcLimpar(); break;
+            case 'BS': calcBackspace(); break;
+            case 'RAIZ': calcRaiz(); break;
+            case 'SINAL': calcInverterSinal(); break;
+            case 'COPY': calcCopiar(); break;
+            case 'IGUAL': calcIgual(); break;
+        }
+    }
+});
+
+// ---- Atalhos de teclado ----
+document.addEventListener('keydown', function(e) {
+    if (e.target.tagName === 'INPUT') return;
+    var panel = _el('calcPanel');
+    if (panel.classList.contains('hidden')) return;
+
+    if (e.key >= '0' && e.key <= '9') calcNumero(e.key);
+    else if (e.key === '.' || e.key === ',') calcNumero('.');
+    else if (e.key === '+') calcOperador('+');
+    else if (e.key === '-') calcOperador('-');
+    else if (e.key === '*') calcOperador('*');
+    else if (e.key === '/') { e.preventDefault(); calcOperador('/'); }
+    else if (e.key === '%') calcOperador('%');
+    else if (e.key === 'Enter' || e.key === '=') calcIgual();
+    else if (e.key === 'Escape') calcLimpar();
+    else if (e.key === 'Backspace') calcBackspace();
+    else if (e.key === 'r' || e.key === 'R') calcRaiz();
+    else if (e.key === 'F9') calcInverterSinal();
+});
+</script>
+
+</body>
+</html>

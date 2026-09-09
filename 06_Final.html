@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora IRRF 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f5f9;--card:#fff;--text:#0f172a;--text2:#475569;--text3:#94a3b8;
+  --borda:#e2e8f0;--borda2:#f1f5f9;
+  --azul:#2563eb;--azul2:#dbeafe;--verde:#059669;--verde2:#d1fae5;--vermelho:#dc2626;--vermelho2:#fee2e2;
+  --amarelo:#d97706;--amarelo2:#fef3c7;--roxo:#7c3aed;--roxo2:#ede9fe;
+  --r:14px;--r2:10px;--s:0 1px 3px rgba(0,0,0,.06);--s2:0 4px 14px rgba(0,0,0,.08);
+  --t:150ms ease;
+}
+[data-theme=dark]{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--text2:#cbd5e1;--text3:#64748b;--borda:#334155;--borda2:#1e293b;--s:0 1px 3px rgba(0,0,0,.3);--s2:0 4px 14px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+
+/* ===== LAYOUT RESPONSIVO ===== */
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+
+.hd{background:var(--card);border-bottom:1px solid var(--borda);padding:14px 0;position:sticky;top:0;z-index:50}
+.hd-in{max-width:520px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hd-l{display:flex;align-items:center;gap:10px}
+.hd-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--azul),var(--roxo));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex-shrink:0;box-shadow:0 2px 8px rgba(37,99,235,.25)}
+.hd-l h1{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hd-l span{font-size:.7rem;color:var(--text3);font-weight:500}
+.hd-r{display:flex;gap:6px}
+.hd-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--borda);background:var(--card);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:var(--t)}
+.hd-btn:hover{background:var(--borda2);color:var(--text)}
+
+.tabs{display:flex;gap:3px;background:var(--borda2);padding:3px;border-radius:var(--r);margin-bottom:14px}
+.tab{flex:1;padding:11px 6px;border:none;background:transparent;border-radius:12px;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--text2);cursor:pointer;transition:var(--t);text-align:center;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab.on{background:var(--card);color:var(--azul);box-shadow:var(--s);font-weight:700}
+
+.painel{display:none;animation:in .3s ease}
+.painel.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--borda);box-shadow:var(--s);overflow:hidden;margin-bottom:12px;transition:box-shadow var(--t)}
+.card:hover{box-shadow:var(--s2)}
+.card-h{padding:12px 16px;border-bottom:1px solid var(--borda2);display:flex;align-items:center;justify-content:space-between}
+.card-t{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
+.card-b{padding:14px 16px}
+
+.tog{background:linear-gradient(135deg,var(--roxo2),var(--azul2));border-radius:var(--r);padding:12px 14px;margin-bottom:12px;border:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tog-info{flex:1;min-width:0}
+.tog-t{font-weight:700;font-size:.9rem}
+.tog-d{font-size:.76rem;color:var(--text2);margin-top:2px}
+.tog-tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:5px;transition:var(--t)}
+.tog-tag.on{background:var(--verde);color:#fff}
+.tog-tag.off{background:var(--text3);color:#fff}
+.sw{position:relative;width:46px;height:26px;flex-shrink:0}
+.sw input{opacity:0;width:0;height:0}
+.sw .sl{position:absolute;inset:0;background:var(--borda);border-radius:99px;transition:var(--t);cursor:pointer}
+.sw .sl::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:var(--t);box-shadow:var(--s)}
+.sw input:checked+.sl{background:var(--verde)}
+.sw input:checked+.sl::before{transform:translateX(20px)}
+
+.in-h{border:2.5px solid var(--azul);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;box-shadow:0 0 20px -5px rgba(37,99,235,.18);transition:var(--t);background:var(--card)}
+.in-h.rev{border-color:var(--verde);box-shadow:0 0 20px -5px rgba(5,150,105,.18)}
+.in-h label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.in-h input{width:100%;border:none;background:transparent;font-family:'JetBrains Mono',monospace;font-size:1.7rem;font-weight:700;color:var(--text);outline:none}
+.in-h input::placeholder{color:var(--text3);font-size:1.3rem}
+.in-h .hint{font-size:.75rem;color:var(--text3);margin-top:4px}
+
+.g-in{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+.in-g{position:relative}
+.in-g label{font-size:.7rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;display:block}
+.in-g input{width:100%;padding:10px 12px 10px 36px;border:1.5px solid var(--borda);border-radius:var(--r2);background:var(--card);font-family:'JetBrains Mono',monospace;font-size:.9rem;color:var(--text);outline:none;transition:var(--t)}
+.in-g input:focus{border-color:var(--azul);box-shadow:0 0 0 3px rgba(37,99,235,.06)}
+.in-g .ic{position:absolute;left:11px;top:32px;font-size:14px;pointer-events:none}
+.in-g .hint{font-size:.7rem;color:var(--text3);margin-top:3px}
+
+.res{border-radius:var(--r);padding:18px;color:#fff;position:relative;overflow:hidden;margin-bottom:12px}
+.res::before{content:'';position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 20v-2h-2v2h-2v2h2v2h2v-2h2v-2h-2zm0-20V0h-2v2h-2v2h2v2h2V4h2V2h-2zM0 20v-2H0v2H0v2h2v2h2v-2h2v-2H2zM0 2V0H0v2H0v2h2v2h2V4h2V2H2z'/%3E%3C/g%3E%3C/svg%3E")}
+.res.lq{background:linear-gradient(135deg,#059669,#10b981)}
+.res.br{background:linear-gradient(135deg,#2563eb,#3b82f6)}
+.res .lb{position:relative;font-size:.82rem;font-weight:600;opacity:.85;text-transform:uppercase;letter-spacing:.02em}
+.res .vl{position:relative;font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;text-shadow:0 1px 3px rgba(0,0,0,.1);margin-top:4px}
+
+.det{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.dc{background:var(--borda2);border-radius:var(--r2);padding:12px;border:1px solid var(--borda)}
+.dc-t{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:4px}
+.dr{display:flex;justify-content:space-between;align-items:center;padding:4.5px 0;font-size:.84rem;border-bottom:1px dashed var(--borda)}
+.dr:last-child{border-bottom:none}
+.dr .k{color:var(--text2);font-weight:500}
+.dr .v{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.8rem}
+.dr .v.neg{color:var(--vermelho)}
+.dr .v.pos{color:var(--verde)}
+.dr .v.hl{color:var(--azul);font-weight:700}
+.dr .v.bg{font-size:.66rem;padding:2px 7px;border-radius:99px;font-weight:700;font-family:inherit}
+.bg-az{background:var(--azul2);color:var(--azul)}
+.bg-am{background:var(--amarelo2);color:var(--amarelo)}
+
+.rs{padding:12px 14px;background:linear-gradient(135deg,var(--amarelo2),var(--vermelho2));border-radius:var(--r2);border:1px solid var(--borda);margin-bottom:10px}
+.rs-t{font-size:.75rem;font-weight:700;color:var(--amarelo);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.rl{display:flex;justify-content:space-between;padding:5px 0;font-size:.88rem}
+.rl .k{color:var(--text2);font-weight:500}
+.rl .v{font-family:'JetBrains Mono',monospace;font-weight:600}
+.rl .v.neg{color:var(--vermelho)}
+.rl.tot{margin-top:6px;padding-top:8px;border-top:2px solid rgba(217,119,6,.2)}
+.rl.tot .k,.rl.tot .v{font-weight:800;font-size:1.05rem}
+
+.cpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.cp{border-radius:var(--r2);padding:14px 10px;text-align:center;border:2.5px solid transparent;transition:var(--t)}
+.cp.az{background:var(--azul2);color:var(--azul)}
+.cp.am{background:var(--amarelo2);color:var(--amarelo)}
+.cp.on{border-color:var(--verde);box-shadow:0 0 0 3px rgba(5,150,105,.12)}
+.cp.off{opacity:.5}
+.cp .lb{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.8}
+.cp .vl{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:800;margin-top:3px}
+.cp .tag{display:inline-block;background:var(--verde);color:#fff;font-size:.58rem;font-weight:800;padding:2px 7px;border-radius:99px;margin-top:5px}
+.cpd{background:var(--verde2);border:1px solid rgba(5,150,105,.15);border-radius:var(--r2);padding:10px;text-align:center;font-size:.82rem;color:var(--verde);font-weight:600}
+
+.gf{display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap}
+.gf-chart{position:relative;width:120px;height:120px;flex-shrink:0}
+.gf-chart svg{transform:rotate(-90deg)}
+.gf-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.gf-c .pct{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:800;color:var(--verde)}
+.gf-c .tx{font-size:.62rem;color:var(--text3);font-weight:600;text-transform:uppercase}
+.gf-leg{display:flex;flex-wrap:wrap;gap:8px 16px}
+.gf-leg span{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text2);font-weight:500}
+.gf-leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+
+.hist{max-height:200px;overflow-y:auto}
+.hi{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:var(--r2);margin-bottom:5px;background:var(--borda2);border:1px solid var(--borda);font-size:.82rem;cursor:pointer;transition:var(--t)}
+.hi:hover{background:var(--azul2);border-color:var(--azul);transform:translateX(3px)}
+.hi .tm{font-size:.66rem;color:var(--text3)}
+.hi .vl{font-family:'JetBrains Mono',monospace;font-weight:700}
+.hi-empty{text-align:center;padding:20px;color:var(--text3);font-size:.82rem}
+
+.lg{font-size:.76rem;color:var(--text3);text-align:center;padding:10px 0 24px;line-height:1.6}
+.lg b{color:var(--text2)}
+
+@media print{.hd,.tog-tag,.hd-r,.cpd,.gf,.hist,.lg{display:none!important}.card{box-shadow:none;border:1px solid #ddd}body{background:#fff}}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--borda);border-radius:3px}
+
+/* Tablet */
+@media(min-width:640px){
+  .wrap{max-width:680px;padding:20px}
+  .hd-in{max-width:680px}
+  .g-in{grid-template-columns:repeat(3,1fr)}
+  .det{grid-template-columns:1fr 1fr}
+  .in-h input{font-size:2rem}
+  .in-h input::placeholder{font-size:1.5rem}
+  .res .vl{font-size:2.2rem}
+  .tab{padding:12px 16px;font-size:.88rem}
+  .gf-chart{width:130px;height:130px}
+  .gf-c .pct{font-size:1.3rem}
+}
+
+/* Desktop */
+@media(min-width:1024px){
+  body{font-size:15px}
+  .wrap{max-width:1100px;padding:24px;display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
+  .hd-in{max-width:1100px}
+  .wrap > .tabs{grid-column:1/-1;margin-bottom:4px}
+  .wrap > .painel{grid-column:1}
+  .wrap > .painel.on{display:contents}
+  #p-n > .card:first-child{grid-column:1}
+  #p-n > .card:last-child{grid-column:2;grid-row:2/span 2}
+  #p-r > .card:first-child{grid-column:1}
+  #p-r > .card:last-child{grid-column:2;grid-row:2/span 2}
+  .wrap > .card:nth-last-child(2),.wrap > .card:nth-last-child(3){grid-column:1/-1}
+  .wrap > .lg{grid-column:1/-1}
+  .res .vl{font-size:2.4rem}
+  .gf{gap:20px}
+  .gf-chart{width:140px;height:140px}
+  .gf-c .pct{font-size:1.4rem}
+}
+
+/* Wide */
+@media(min-width:1400px){
+  .wrap{max-width:1300px;grid-template-columns:1fr 420px;gap:24px}
+  .hd-in{max-width:1300px}
+  .res .vl{font-size:2.6rem}
+  .in-h input{font-size:2.2rem}
+}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <div class="hd-l">
+      <div class="hd-icon">&#128202;</div>
+      <div>
+        <h1>Calculadora IRRF 2026</h1>
+        <span>Lei 15.270/2025 &middot; Portaria MPS/MF 13/2026</span>
+      </div>
+    </div>
+    <div class="hd-r">
+      <button class="hd-btn" id="btn-tema" title="Tema">&#127769;</button>
+      <button class="hd-btn" onclick="window.print()" title="Imprimir">&#128424;</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="tabs">
+  <button class="tab on" data-tab="n">&#128200; Bruto &rarr; L&iacute;quido</button>
+  <button class="tab" data-tab="r">&#128260; L&iacute;quido &rarr; Bruto</button>
+</div>
+
+<!-- ABA NORMAL -->
+<div id="p-n" class="painel on">
+  <div class="card">
+    <div class="card-b">
+      <div class="tog">
+        <div class="tog-info">
+          <div class="tog-t">&#128161; Desconto Simplificado</div>
+          <div class="tog-d" id="td-n">Desconto fixo de R$ 607,20</div>
+          <span class="tog-tag on" id="tg-n">Ativado</span>
+        </div>
+        <label class="sw"><input type="checkbox" id="ts-n" checked><span class="sl"></span></label>
+      </div>
+
+      <div class="in-h">
+        <label>&#128176; Sal&aacute;rio Bruto (R$)</label>
+        <input type="number" id="in-bruto" placeholder="5000.00" step="0.01" min="0">
+        <div class="hint">Digite o valor e veja o resultado instantaneamente</div>
+      </div>
+
+      <div class="g-in">
+        <div class="in-g">
+          <label>Dependentes</label>
+          <span class="ic">&#128101;</span>
+          <input type="number" id="in-dep-n" placeholder="0" min="0" value="0">
+          <div class="hint">R$ 189,59/dep</div>
+        </div>
+        <div class="in-g">
+          <label>Pens&atilde;o (R$)</label>
+          <span class="ic">&#9878;</span>
+          <input type="number" id="in-pen-n" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="in-g">
+          <label>Outras ded. (R$)</label>
+          <span class="ic">&#128221;</span>
+          <input type="number" id="in-out-n" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div class="res lq">
+        <div class="lb">&#128176; Sal&aacute;rio L&iacute;quido Estimado</div>
+        <div class="vl" id="rs-liq-n">R$ 0,00</div>
+      </div>
+
+      <div class="gf">
+        <div class="gf-chart">
+          <svg width="120" height="120" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--borda)" stroke-width="10"/>
+            <circle id="cg-n" cx="50" cy="50" r="38" fill="none" stroke="var(--verde)" stroke-width="10" stroke-dasharray="0 238.8" stroke-linecap="round"/>
+          </svg>
+          <div class="gf-c"><div class="pct" id="cp-n">0%</div><div class="tx">L&iacute;quido</div></div>
+        </div>
+        <div class="gf-leg">
+          <span><i style="background:var(--verde)"></i> L&iacute;quido</span>
+          <span><i style="background:var(--azul)"></i> INSS</span>
+          <span><i style="background:var(--vermelho)"></i> IRRF</span>
+          <span><i style="background:var(--amarelo)"></i> Outros</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">&#128196; Detalhamento do C&aacute;lculo</div></div>
+    <div class="card-b">
+      <div class="det">
+        <div class="dc">
+          <div class="dc-t">&#128203; INSS</div>
+          <div class="dr"><span class="k">Base</span><span class="v" id="d-inss-base">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Al&iacute;quota efetiva</span><span class="v" id="d-inss-aliq">-</span></div>
+          <div class="dr"><span class="k">Desconto</span><span class="v neg" id="d-inss-desc">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Faixa</span><span class="v bg bg-az" id="d-inss-faixa">-</span></div>
+        </div>
+        <div class="dc">
+          <div class="dc-t">&#128221; Dedu&ccedil;&otilde;es IRRF</div>
+          <div class="dr"><span class="k">INSS dedut&iacute;vel</span><span class="v" id="d-ir-inss">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Dependentes</span><span class="v" id="d-ir-dep">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Pens&atilde;o + Outras</span><span class="v" id="d-ir-pens">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Base c&aacute;lculo</span><span class="v hl" id="d-ir-base">R$ 0,00</span></div>
+        </div>
+      </div>
+
+      <div class="dc" style="margin-bottom:10px">
+        <div class="dc-t">&#128176; Imposto de Renda</div>
+        <div class="dr"><span class="k">Regime</span><span class="v bg bg-am" id="d-ir-reg">Simplificado</span></div>
+        <div class="dr"><span class="k">Faixa</span><span class="v" id="d-ir-fx">-</span></div>
+        <div class="dr"><span class="k">Imposto bruto</span><span class="v neg" id="d-ir-bruto">R$ 0,00</span></div>
+        <div class="dr" id="d-ir-red-l" style="display:none"><span class="k">&#10134; Redu&ccedil;&atilde;o Lei 15.270</span><span class="v pos" id="d-ir-red">R$ 0,00</span></div>
+        <div class="dr" style="border-top:2px solid var(--borda);padding-top:6px;margin-top:4px"><span class="k" style="font-weight:700">IRRF Final</span><span class="v neg" style="font-weight:800" id="d-ir-fin">R$ 0,00</span></div>
+      </div>
+
+      <div class="rs">
+        <div class="rs-t">&#128195; Resumo Financeiro</div>
+        <div class="rl"><span class="k">Bruto</span><span class="v" id="s-bruto">R$ 0,00</span></div>
+        <div class="rl"><span class="k">&#10134; INSS</span><span class="v neg" id="s-inss">R$ 0,00</span></div>
+        <div class="rl"><span class="k">&#10134; IRRF</span><span class="v neg" id="s-irrf">R$ 0,00</span></div>
+        <div class="rl" id="s-pen-l" style="display:none"><span class="k">&#10134; Pens&atilde;o</span><span class="v neg" id="s-pen">R$ 0,00</span></div>
+        <div class="rl" id="s-out-l" style="display:none"><span class="k">&#10134; Outras</span><span class="v neg" id="s-out">R$ 0,00</span></div>
+        <div class="rl tot"><span class="k">&#128176; L&Iacute;QUIDO</span><span class="v" id="s-liq">R$ 0,00</span></div>
+      </div>
+
+      <div class="card-t" style="margin-bottom:8px">&#128200; Comparativo de Regimes</div>
+      <div class="cpg">
+        <div class="cp az" id="c-leg-n"><div class="lb">Dedu&ccedil;&otilde;es Legais</div><div class="vl" id="c-leg-v-n">R$ 0,00</div><span class="tag" id="c-leg-t-n" style="display:none">MELHOR</span></div>
+        <div class="cp am on" id="c-simp-n"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-n">R$ 0,00</div><span class="tag" id="c-simp-t-n" style="display:none">MELHOR</span></div>
+      </div>
+      <div class="cpd" id="c-dif-n">Informe um sal&aacute;rio para comparar</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA REVERSA -->
+<div id="p-r" class="painel">
+  <div class="card">
+    <div class="card-b">
+      <div class="tog">
+        <div class="tog-info">
+          <div class="tog-t">&#128161; Desconto Simplificado</div>
+          <div class="tog-d" id="td-r">Desconto fixo de R$ 607,20</div>
+          <span class="tog-tag on" id="tg-r">Ativado</span>
+        </div>
+        <label class="sw"><input type="checkbox" id="ts-r" checked><span class="sl"></span></label>
+      </div>
+
+      <div class="in-h rev">
+        <label>&#128176; L&iacute;quido Desejado (R$)</label>
+        <input type="number" id="in-liq" placeholder="4500.00" step="0.01" min="0">
+        <div class="hint">Quanto voc&ecirc; quer receber na conta</div>
+      </div>
+
+      <div class="g-in">
+        <div class="in-g">
+          <label>Dependentes</label>
+          <span class="ic">&#128101;</span>
+          <input type="number" id="in-dep-r" placeholder="0" min="0" value="0">
+          <div class="hint">R$ 189,59/dep</div>
+        </div>
+        <div class="in-g">
+          <label>Pens&atilde;o (R$)</label>
+          <span class="ic">&#9878;</span>
+          <input type="number" id="in-pen-r" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="in-g">
+          <label>Outras ded. (R$)</label>
+          <span class="ic">&#128221;</span>
+          <input type="number" id="in-out-r" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div class="res br">
+        <div class="lb">&#128200; Bruto Necess&aacute;rio</div>
+        <div class="vl" id="rs-br-r">R$ 0,00</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-h"><div class="card-t">&#9989; Confer&ecirc;ncia do C&aacute;lculo</div></div>
+    <div class="card-b">
+      <div class="rs">
+        <div class="rs-t">&#128269; Verifica&ccedil;&atilde;o</div>
+        <div class="rl"><span class="k">Bruto</span><span class="v" id="v-br">R$ 0,00</span></div>
+        <div class="rl"><span class="k">&#10134; INSS</span><span class="v neg" id="v-inss">R$ 0,00</span></div>
+        <div class="rl"><span class="k">&#10134; IRRF</span><span class="v neg" id="v-irrf">R$ 0,00</span></div>
+        <div class="rl" id="v-pen-l" style="display:none"><span class="k">&#10134; Pens&atilde;o</span><span class="v neg" id="v-pen">R$ 0,00</span></div>
+        <div class="rl" id="v-out-l" style="display:none"><span class="k">&#10134; Outras</span><span class="v neg" id="v-out">R$ 0,00</span></div>
+        <div class="rl tot"><span class="k">L&iacute;quido</span><span class="v" id="v-liq">R$ 0,00</span></div>
+        <div class="rl"><span class="k">Diferen&ccedil;a</span><span class="v" id="v-dif">R$ 0,00</span></div>
+      </div>
+
+      <div class="dc" style="margin:10px 0">
+        <div class="dc-t">&#128196; Detalhes</div>
+        <div class="dr"><span class="k">Regime</span><span class="v bg bg-am" id="d-r-reg">Simplificado</span></div>
+        <div class="dr"><span class="k">Base IRRF</span><span class="v hl" id="d-r-base">R$ 0,00</span></div>
+        <div class="dr"><span class="k">Faixa INSS</span><span class="v bg bg-az" id="d-r-fx-inss">-</span></div>
+        <div class="dr"><span class="k">Faixa IRRF</span><span class="v bg bg-az" id="d-r-fx-irrf">-</span></div>
+        <div class="dr" id="d-r-red-l" style="display:none"><span class="k">Redu&ccedil;&atilde;o Lei 15.270</span><span class="v pos" id="d-r-red">R$ 0,00</span></div>
+      </div>
+
+      <div class="card-t" style="margin-bottom:8px">&#128200; Comparativo</div>
+      <div class="cpg">
+        <div class="cp az" id="c-leg-r"><div class="lb">Legais</div><div class="vl" id="c-leg-v-r">R$ 0,00</div><span class="tag" id="c-leg-t-r" style="display:none">MELHOR</span></div>
+        <div class="cp am on" id="c-simp-r"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-r">R$ 0,00</div><span class="tag" id="c-simp-t-r" style="display:none">MELHOR</span></div>
+      </div>
+      <div class="cpd" id="c-dif-r">Informe um valor</div>
+    </div>
+  </div>
+</div>
+
+<!-- HISTORICO -->
+<div class="card">
+  <div class="card-h"><div class="card-t">&#128340; Hist&oacute;rico</div><button class="hd-btn" id="btn-limpa" style="width:28px;height:28px;font-size:13px">&#128465;</button></div>
+  <div class="card-b"><div class="hist" id="hist"></div></div>
+</div>
+
+<!-- BASE LEGAL -->
+<div class="card">
+  <div class="card-h"><div class="card-t">&#128220; Base Legal 2026</div></div>
+  <div class="card-b">
+    <div class="det">
+      <div class="dc">
+        <div class="dc-t">&#128203; INSS Progressivo</div>
+        <div class="dr"><span class="k">At&eacute; R$ 1.621,00</span><span class="v">7,5%</span></div>
+        <div class="dr"><span class="k">At&eacute; R$ 2.902,84</span><span class="v">9%</span></div>
+        <div class="dr"><span class="k">At&eacute; R$ 4.354,27</span><span class="v">12%</span></div>
+        <div class="dr"><span class="k">At&eacute; R$ 8.475,55</span><span class="v">14%</span></div>
+        <div class="dr" style="border-top:1px solid var(--borda);margin-top:4px;padding-top:6px"><span class="k" style="font-weight:700">Teto m&aacute;ximo</span><span class="v hl">R$ 988,07</span></div>
+      </div>
+      <div class="dc">
+        <div class="dc-t">&#128176; IRRF Mensal</div>
+        <div class="dr"><span class="k">At&eacute; R$ 2.428,80</span><span class="v bg bg-az">Isento</span></div>
+        <div class="dr"><span class="k">At&eacute; R$ 2.826,65</span><span class="v">7,5%</span></div>
+        <div class="dr"><span class="k">At&eacute; R$ 3.751,05</span><span class="v">15%</span></div>
+        <div class="dr"><span class="k">At&eacute; R$ 4.664,68</span><span class="v">22,5%</span></div>
+        <div class="dr"><span class="k">Acima</span><span class="v">27,5%</span></div>
+      </div>
+    </div>
+    <div class="dc" style="margin-top:8px">
+      <div class="dc-t">&#9733; Lei 15.270/2025 &mdash; Redu&ccedil;&atilde;o Progressiva</div>
+      <div class="dr"><span class="k">Isen&ccedil;&atilde;o total</span><span class="v">at&eacute; R$ 5.000,00</span></div>
+      <div class="dr"><span class="k">Redu&ccedil;&atilde;o progressiva</span><span class="v">R$ 5.000,01 a R$ 7.350,00</span></div>
+      <div class="dr"><span class="k">F&oacute;rmula</span><span class="v">978,62 &minus; (0,133145 &times; bruto)</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="lg"><b>Nota:</b> Esta calculadora &eacute; uma simula&ccedil;&atilde;o informativa. Valores reais podem variar conforme a folha de pagamento da empresa.<br>Dependente: R$ 189,59 &middot; Simplificado: R$ 607,20 &middot; Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite</div>
+
+</div>
+
+<script>
+/* ================================================================
+   CONFIGURACOES — Tabelas 2026
+   ================================================================ */
+var CFG = {
+  INSS: {
+    faixas: [
+      {ate: 1621.00, aliq: 0.075, nm: '1a'},
+      {ate: 2902.84, aliq: 0.09,   nm: '2a'},
+      {ate: 4354.27, aliq: 0.12,   nm: '3a'},
+      {ate: 8475.55, aliq: 0.14,   nm: '4a'}
+    ],
+    teto: 988.07   // soma das faixas truncadas em centavos (regra da folha)
+  },
+  IRRF: {
+    dep: 189.59,
+    simp: 607.20,
+    faixas: [
+      {ate: 2428.80, aliq: 0.00,  ded: 0,      nm: 'Isento'},
+      {ate: 2826.65, aliq: 0.075, ded: 182.16, nm: '7,5%'},
+      {ate: 3751.05, aliq: 0.15,  ded: 394.16, nm: '15%'},
+      {ate: 4664.68, aliq: 0.225, ded: 675.49, nm: '22,5%'},
+      {ate: 1e99,    aliq: 0.275, ded: 908.73, nm: '27,5%'}
+    ]
+  },
+  Lei: {
+    isencao: 5000.00,
+    transicao: 7350.00,
+    A: 978.62,
+    B: 0.133145
+  }
+};
+
+var fmt  = new Intl.NumberFormat('pt-BR', {style: 'currency', currency: 'BRL'});
+var fpct = new Intl.NumberFormat('pt-BR', {style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1});
+
+/* ================================================================
+   UTILITARIOS
+   ================================================================ */
+function $(id) { return document.getElementById(id); }
+function getVal(id) {
+  var el = $(id);
+  if (!el) return 0;
+  var v = parseFloat(el.value);
+  return isNaN(v) ? 0 : Math.max(0, v);
+}
+function getInt(id) {
+  var el = $(id);
+  if (!el) return 0;
+  var v = parseInt(el.value, 10);
+  return isNaN(v) ? 0 : Math.max(0, v);
+}
+function safeSetText(id, text) {
+  var el = $(id);
+  if (el) el.textContent = text;
+}
+function safeSetDisplay(id, show) {
+  var el = $(id);
+  if (el) el.style.display = show ? 'flex' : 'none';
+}
+function safeAddClass(id, cls) {
+  var el = $(id);
+  if (el) el.classList.add(cls);
+}
+function safeRemoveClass(id, cls) {
+  var el = $(id);
+  if (el) el.classList.remove(cls);
+}
+
+/* ================================================================
+   TEMA
+   ================================================================ */
+function toggleTheme() {
+  var html = document.documentElement;
+  var cur = html.getAttribute('data-theme');
+  var next = (cur === 'dark') ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  try { localStorage.setItem('th', next); } catch(e) {}
+}
+(function initTheme() {
+  try {
+    var saved = localStorage.getItem('th');
+    if (saved) {
+      document.documentElement.setAttribute('data-theme', saved);
+    } else if (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  } catch(e) {}
+})();
+try { $('btn-tema').addEventListener('click', toggleTheme); } catch(e) {}
+
+/* ================================================================
+   ABAS
+   ================================================================ */
+var tabs = document.querySelectorAll('.tab');
+for (var i = 0; i < tabs.length; i++) {
+  tabs[i].addEventListener('click', function() {
+    var target = this.getAttribute('data-tab');
+    for (var j = 0; j < tabs.length; j++) { tabs[j].classList.remove('on'); }
+    this.classList.add('on');
+    var ps = document.querySelectorAll('.painel');
+    for (var k = 0; k < ps.length; k++) { ps[k].classList.remove('on'); }
+    $('p-' + target).classList.add('on');
+  });
+}
+
+/* ================================================================
+   CORE: CALCULOS
+   ================================================================ */
+// Trunca em centavos apos neutralizar erro de ponto flutuante (6 casas)
+function truncCent(v) { return Math.floor(Math.round(v * 1e6) / 1e4) / 100; }
+
+function calcINSS(bruto) {
+  var desconto = 0, resto = bruto, anterior = 0, faixaNome = '-';
+  for (var i = 0; i < CFG.INSS.faixas.length; i++) {
+    var x = CFG.INSS.faixas[i];
+    if (resto <= 0) break;
+    var base = Math.min(resto, x.ate - anterior);
+    // Folha trunca cada faixa em centavos antes de somar (nao arredonda)
+    desconto += truncCent(base * x.aliq);
+    resto -= base;
+    anterior = x.ate;
+    if (bruto <= x.ate) { faixaNome = x.nm; break; }
+  }
+  var fin = Math.round(Math.min(desconto, CFG.INSS.teto) * 100) / 100;
+  return {
+    val: fin,
+    fx: (bruto > CFG.INSS.faixas[3].ate) ? 'Teto (4a)' : faixaNome,
+    ef: (bruto > 0) ? (fin / bruto) : 0
+  };
+}
+
+function calcIRRF(base) {
+  for (var i = 0; i < CFG.IRRF.faixas.length; i++) {
+    var f = CFG.IRRF.faixas[i];
+    if (base <= f.ate) {
+      return {val: Math.max(0, base * f.aliq - f.ded), fx: f.nm, al: f.aliq};
+    }
+  }
+  var u = CFG.IRRF.faixas[CFG.IRRF.faixas.length - 1];
+  return {val: Math.max(0, base * u.aliq - u.ded), fx: u.nm, al: u.aliq};
+}
+
+function calcReducao(bruto, imposto) {
+  var L = CFG.Lei;
+  if (bruto <= L.isencao) return {red: imposto, fin: 0, tp: 'isento'};
+  if (bruto <= L.transicao) {
+    var red = Math.max(0, L.A - L.B * bruto);
+    return {red: red, fin: Math.max(0, imposto - red), tp: 'trans'};
+  }
+  return {red: 0, fin: imposto, tp: 'norm'};
+}
+
+function calcLiquido(bruto, dep, pen, out, simp) {
+  var inss = calcINSS(bruto);
+  var dedL = inss.val + (dep * CFG.IRRF.dep) + pen + out;
+  var base = simp ? Math.max(0, bruto - CFG.IRRF.simp) : Math.max(0, bruto - dedL);
+  var imp = calcIRRF(base);
+  var lei = calcReducao(bruto, imp.val);
+  var liq = bruto - inss.val - lei.fin - pen - out;
+  return {
+    liq: liq,
+    inss: inss,
+    irrf: lei.fin,
+    red: lei.red,
+    tp: lei.tp,
+    base: base,
+    imp: imp,
+    dedL: dedL,
+    depV: dep * CFG.IRRF.dep
+  };
+}
+
+function calcBrutoNec(liqDesejado, dep, pen, out, simp) {
+  var mn = liqDesejado, mx = liqDesejado * 2.5 + 10000;
+  for (var i = 0; i < 120 && (mx - mn) > 0.005; i++) {
+    var m = (mn + mx) / 2;
+    if (calcLiquido(m, dep, pen, out, simp).liq < liqDesejado) mn = m;
+    else mx = m;
+  }
+  return Math.round(((mn + mx) / 2) * 100) / 100;
+}
+
+/* ================================================================
+   HISTORICO
+   ================================================================ */
+function getHist() {
+  try { return JSON.parse(localStorage.getItem('irrfh') || '[]'); } catch(e) { return []; }
+}
+function setHist(list) {
+  try { localStorage.setItem('irrfh', JSON.stringify(list.slice(0, 30))); } catch(e) {}
+}
+function addHist(entry) {
+  var list = getHist();
+  var t = list[0];
+  if (t && t.tipo === entry.tipo && t.inp === entry.inp && t.d === entry.d &&
+      t.p === entry.p && t.o === entry.o && t.s === entry.s) return;
+  list.unshift(entry);
+  setHist(list);
+  renderHist();
+}
+function renderHist() {
+  var c = $('hist'), list = getHist();
+  if (!c) return;
+  if (!list.length) {
+    c.innerHTML = '<div class="hi-empty">Nenhum calculo ainda</div>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < list.length; i++) {
+    var h = list[i];
+    html += '<div class="hi" onclick="restHist(' + i + ')"><div><div style="font-weight:600;font-size:.78rem">' + h.tipo + '</div><div class="tm">' + h.tm + '</div></div><div class="vl">' + h.res + '</div></div>';
+  }
+  c.innerHTML = html;
+}
+function limparHist() {
+  try { localStorage.removeItem('irrfh'); } catch(e) {}
+  renderHist();
+}
+function restHist(idx) {
+  var h = getHist()[idx];
+  if (!h) return;
+  if (h.tipo.indexOf('Bruto') >= 0) {
+    $('in-bruto').value = h.inp;
+    $('in-dep-n').value = h.d || 0;
+    $('in-pen-n').value = h.p || '';
+    $('in-out-n').value = h.o || '';
+    $('ts-n').checked = h.s !== false;
+    tabs[0].click();
+    calcNormal();
+  } else {
+    $('in-liq').value = h.inp;
+    $('in-dep-r').value = h.d || 0;
+    $('in-pen-r').value = h.p || '';
+    $('in-out-r').value = h.o || '';
+    $('ts-r').checked = h.s !== false;
+    tabs[1].click();
+    calcReversa();
+  }
+}
+try { $('btn-limpa').addEventListener('click', limparHist); } catch(e) {}
+
+/* ================================================================
+   GRAFICO
+   ================================================================ */
+function setChart(suffix, pctLiq) {
+  var c = $('cg-' + suffix);
+  if (!c) return;
+  var circ = 2 * Math.PI * 38;
+  c.setAttribute('stroke-dasharray', (circ * pctLiq) + ' ' + (circ * (1 - pctLiq)));
+  var cp = $('cp-' + suffix);
+  if (cp) cp.textContent = fpct.format(pctLiq);
+}
+
+/* ================================================================
+   UI: ABA NORMAL (Bruto -> Liquido)
+   ================================================================ */
+function calcNormal(save) {
+  try {
+    var bruto = getVal('in-bruto');
+    var dep   = getInt('in-dep-n');
+    var pen   = getVal('in-pen-n');
+    var out   = getVal('in-out-n');
+    var simp  = $('ts-n').checked;
+
+    // Toggle info
+    safeSetText('tg-n', simp ? 'Ativado' : 'Desativado');
+    var tg = $('tg-n');
+    if (tg) tg.className = 'tog-tag ' + (simp ? 'on' : 'off');
+    safeSetText('td-n', simp ? 'Desconto fixo de R$ 607,20' : 'INSS + dependentes + pensao + outras');
+
+    if (bruto <= 0) {
+      safeSetText('rs-liq-n', 'R$ 0,00');
+      setChart('n', 0);
+      return;
+    }
+
+    var r  = calcLiquido(bruto, dep, pen, out, simp);
+    var rl = calcLiquido(bruto, dep, pen, out, false);
+    var rs = calcLiquido(bruto, dep, pen, out, true);
+    var sm = rs.liq > rl.liq;
+
+    // Resultado principal
+    safeSetText('rs-liq-n', fmt.format(r.liq));
+
+    // Grafico
+    var pl = bruto > 0 ? (r.liq / bruto) : 0;
+    setChart('n', pl);
+
+    // INSS
+    safeSetText('d-inss-base', fmt.format(Math.min(bruto, CFG.INSS.faixas[3].ate)));
+    safeSetText('d-inss-aliq', fpct.format(r.inss.ef));
+    safeSetText('d-inss-desc', '-' + fmt.format(r.inss.val));
+    safeSetText('d-inss-faixa', r.inss.fx);
+
+    // IRRF deducoes
+    safeSetText('d-ir-inss', fmt.format(r.inss.val));
+    safeSetText('d-ir-dep', fmt.format(r.depV));
+    safeSetText('d-ir-pens', fmt.format(pen + out));
+    safeSetText('d-ir-base', fmt.format(r.base));
+
+    // IRRF imposto
+    safeSetText('d-ir-reg', simp ? 'Simplificado' : 'Legais');
+    var dreg = $('d-ir-reg');
+    if (dreg) dreg.className = 'v bg ' + (simp ? 'bg-am' : 'bg-az');
+    safeSetText('d-ir-fx', r.imp.fx);
+    safeSetText('d-ir-bruto', '-' + fmt.format(r.imp.val));
+
+    var showRed = (r.tp !== 'norm' && r.red >= 0.005);
+    safeSetDisplay('d-ir-red-l', showRed);
+    safeSetText('d-ir-red', '+' + fmt.format(r.red));
+    safeSetText('d-ir-fin', (r.irrf === 0) ? 'ISENTO' : '-' + fmt.format(r.irrf));
+
+    // Resumo
+    safeSetText('s-bruto', fmt.format(bruto));
+    safeSetText('s-inss', '-' + fmt.format(r.inss.val));
+    safeSetText('s-irrf', (r.irrf === 0) ? 'ISENTO' : '-' + fmt.format(r.irrf));
+    safeSetText('s-liq', fmt.format(r.liq));
+
+    safeSetDisplay('s-pen-l', pen > 0);
+    safeSetText('s-pen', '-' + fmt.format(pen));
+    safeSetDisplay('s-out-l', out > 0);
+    safeSetText('s-out', '-' + fmt.format(out));
+
+    // Comparativo
+    safeSetText('c-leg-v-n', fmt.format(rl.liq));
+    safeSetText('c-simp-v-n', fmt.format(rs.liq));
+    var clt = $('c-leg-t-n');
+    var cst = $('c-simp-t-n');
+    if (clt) clt.style.display = !sm ? 'inline-block' : 'none';
+    if (cst) cst.style.display = sm ? 'inline-block' : 'none';
+
+    safeRemoveClass('c-leg-n', 'on');
+    safeRemoveClass('c-leg-n', 'off');
+    safeRemoveClass('c-simp-n', 'on');
+    safeRemoveClass('c-simp-n', 'off');
+    safeAddClass(simp ? 'c-simp-n' : 'c-leg-n', 'on');
+    safeAddClass(simp ? 'c-leg-n' : 'c-simp-n', 'off');
+
+    var df = Math.abs(rs.liq - rl.liq);
+    var cdif = $('c-dif-n');
+    if (cdif) {
+      if (df < 0.01) {
+        cdif.textContent = 'Ambos os regimes iguais';
+      } else {
+        var mb = sm ? 'Simplificado' : 'Legais';
+        var um = (simp && sm) || (!simp && !sm);
+        cdif.innerHTML = um
+          ? '&#9989; Melhor: ' + mb + ' (+' + fmt.format(df) + ')'
+          : '&#9888; ' + mb + ' seria melhor (+' + fmt.format(df) + ')';
+      }
+    }
+
+    // Historico
+    if (save !== true) return;
+    var now = new Date();
+    addHist({
+      tipo: 'Bruto -> Liquido',
+      inp: bruto,
+      res: fmt.format(r.liq),
+      tm: now.toLocaleString('pt-BR', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}),
+      d: dep, p: pen, o: out, s: simp
+    });
+  } catch(err) {
+    console.error('Erro calcNormal:', err);
+  }
+}
+
+/* ================================================================
+   UI: ABA REVERSA (Liquido -> Bruto)
+   ================================================================ */
+function calcReversa(save) {
+  try {
+    var liqD = getVal('in-liq');
+    var dep  = getInt('in-dep-r');
+    var pen  = getVal('in-pen-r');
+    var out  = getVal('in-out-r');
+    var simp = $('ts-r').checked;
+
+    safeSetText('tg-r', simp ? 'Ativado' : 'Desativado');
+    var tgr = $('tg-r');
+    if (tgr) tgr.className = 'tog-tag ' + (simp ? 'on' : 'off');
+    safeSetText('td-r', simp ? 'Desconto fixo de R$ 607,20' : 'INSS + dependentes + pensao + outras');
+
+    if (liqD <= 0) {
+      safeSetText('rs-br-r', 'R$ 0,00');
+      return;
+    }
+
+    var br = calcBrutoNec(liqD, dep, pen, out, simp);
+    var r  = calcLiquido(br, dep, pen, out, simp);
+    var df = r.liq - liqD;
+    var rl = calcLiquido(br, dep, pen, out, false);
+    var rs = calcLiquido(br, dep, pen, out, true);
+    var sm = rs.liq > rl.liq;
+
+    safeSetText('rs-br-r', fmt.format(br));
+    safeSetText('v-br', fmt.format(br));
+    safeSetText('v-inss', '-' + fmt.format(r.inss.val));
+    safeSetText('v-irrf', (r.irrf === 0) ? 'ISENTO' : '-' + fmt.format(r.irrf));
+    safeSetText('v-liq', fmt.format(r.liq));
+
+    safeSetDisplay('v-pen-l', pen > 0);
+    safeSetText('v-pen', '-' + fmt.format(pen));
+    safeSetDisplay('v-out-l', out > 0);
+    safeSetText('v-out', '-' + fmt.format(out));
+
+    var de = $('v-dif');
+    if (de) {
+      if (Math.abs(df) < 0.02) {
+        de.textContent = 'OK - Exato!';
+        de.style.color = 'var(--verde)';
+      } else {
+        de.textContent = (df >= 0 ? '+' : '') + fmt.format(df);
+        de.style.color = df >= 0 ? 'var(--verde)' : 'var(--vermelho)';
+      }
+    }
+
+    safeSetText('d-r-reg', simp ? 'Simplificado' : 'Legais');
+    var drreg = $('d-r-reg');
+    if (drreg) drreg.className = 'v bg ' + (simp ? 'bg-am' : 'bg-az');
+    safeSetText('d-r-base', fmt.format(r.base));
+    safeSetText('d-r-fx-inss', r.inss.fx);
+    safeSetText('d-r-fx-irrf', r.imp.fx);
+
+    safeSetDisplay('d-r-red-l', r.tp !== 'norm' && r.red >= 0.005);
+    safeSetText('d-r-red', '+' + fmt.format(r.red));
+
+    safeSetText('c-leg-v-r', fmt.format(rl.liq));
+    safeSetText('c-simp-v-r', fmt.format(rs.liq));
+    var cltr = $('c-leg-t-r');
+    var cstr = $('c-simp-t-r');
+    if (cltr) cltr.style.display = !sm ? 'inline-block' : 'none';
+    if (cstr) cstr.style.display = sm ? 'inline-block' : 'none';
+
+    safeRemoveClass('c-leg-r', 'on');
+    safeRemoveClass('c-leg-r', 'off');
+    safeRemoveClass('c-simp-r', 'on');
+    safeRemoveClass('c-simp-r', 'off');
+    safeAddClass(simp ? 'c-simp-r' : 'c-leg-r', 'on');
+    safeAddClass(simp ? 'c-leg-r' : 'c-simp-r', 'off');
+
+    var dfr = Math.abs(rs.liq - rl.liq);
+    var cdifr = $('c-dif-r');
+    if (cdifr) {
+      if (dfr < 0.01) {
+        cdifr.textContent = 'Ambos iguais';
+      } else {
+        var mb = sm ? 'Simplificado' : 'Legais';
+        var um = (simp && sm) || (!simp && !sm);
+        cdifr.innerHTML = um
+          ? '&#9989; Melhor: ' + mb + ' (+' + fmt.format(dfr) + ')'
+          : '&#9888; ' + mb + ' seria melhor (+' + fmt.format(dfr) + ')';
+      }
+    }
+
+    if (save !== true) return;
+    var now = new Date();
+    addHist({
+      tipo: 'Liquido -> Bruto',
+      inp: liqD,
+      res: fmt.format(br),
+      tm: now.toLocaleString('pt-BR', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}),
+      d: dep, p: pen, o: out, s: simp
+    });
+  } catch(err) {
+    console.error('Erro calcReversa:', err);
+  }
+}
+
+/* ================================================================
+   EVENT LISTENERS
+   ================================================================ */
+function bindEvents() {
+  var idsN = ['in-bruto','in-dep-n','in-pen-n','in-out-n','ts-n'];
+  var idsR = ['in-liq','in-dep-r','in-pen-r','in-out-r','ts-r'];
+  function calcN() { calcNormal(false); }
+  function saveN() { calcNormal(true); }
+  function calcR() { calcReversa(false); }
+  function saveR() { calcReversa(true); }
+  for (var i = 0; i < idsN.length; i++) {
+    var el = $(idsN[i]);
+    if (el) {
+      el.addEventListener('input', calcN);   // resultado instantaneo
+      el.addEventListener('change', saveN);  // grava no historico ao concluir
+    }
+  }
+  for (var j = 0; j < idsR.length; j++) {
+    var el2 = $(idsR[j]);
+    if (el2) {
+      el2.addEventListener('input', calcR);
+      el2.addEventListener('change', saveR);
+    }
+  }
+}
+
+// Inicializar
+bindEvents();
+renderHist();
+
+// Se houver valor no historico, carrega
+var last = getHist()[0];
+if (last) {
+  if (last.tipo.indexOf('Bruto') >= 0) {
+    $('in-bruto').value = last.inp;
+    $('in-dep-n').value = last.d || 0;
+    $('in-pen-n').value = last.p || '';
+    $('in-out-n').value = last.o || '';
+    $('ts-n').checked = last.s !== false;
+    calcNormal();
+  } else {
+    $('in-liq').value = last.inp;
+    $('in-dep-r').value = last.d || 0;
+    $('in-pen-r').value = last.p || '';
+    $('in-out-r').value = last.o || '';
+    $('ts-r').checked = last.s !== false;
+    tabs[1].click();
+    calcReversa();
+  }
+}
+</script>
+</body>
+</html>
