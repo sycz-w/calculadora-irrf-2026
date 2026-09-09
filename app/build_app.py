@@ -15,33 +15,59 @@ def font(size):
             return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
-def gradient(size):
-    img = Image.new('RGB', (size, size))
-    px = img.load()
-    c1 = (37, 99, 235); c2 = (124, 58, 237)
-    for y in range(size):
-        for x in range(size):
-            t = (x + y) / (2 * size - 2)
-            px[x, y] = tuple(int(c1[i] + (c2[i] - c1[i]) * t) for i in range(3))
-    return img
+GREEN = (0, 154, 0)
+
+def squircle_mask(big, fill_ratio, n=4.2):
+    """Mascara de superelipse (quadrado bem arredondado) ocupando fill_ratio do canvas."""
+    from PIL import Image
+    m = Image.new('L', (big, big), 0)
+    px = m.load()
+    a = big * fill_ratio / 2.0
+    cx = cy = (big - 1) / 2.0
+    for y in range(big):
+        for x in range(big):
+            if (abs(x - cx) / a) ** n + (abs(y - cy) / a) ** n <= 1.0:
+                px[x, y] = 255
+    return m
+
+def _line(d, p1, p2, w, fill):
+    d.line([p1, p2], fill=fill, width=w)
+    r = w / 2.0
+    for (x, y) in (p1, p2):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=fill)
+
+def _dot(d, c, r, fill):
+    d.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=fill)
 
 def icon(size, maskable=False, radius_ratio=0.22):
-    big = size * 2
-    img = gradient(big).convert('RGBA')
-    if not maskable and radius_ratio > 0:
-        mask = Image.new('L', (big, big), 0)
-        ImageDraw.Draw(mask).rounded_rectangle([0, 0, big - 1, big - 1], radius=int(big * radius_ratio), fill=255)
-        img.putalpha(mask)
+    """Icone: fundo verde em superelipse (ou cheio, se maskable) e os operadores + - x / em branco."""
+    ss = 4                      # supersampling para antialias
+    big = size * ss
+    img = Image.new('RGBA', (big, big), (0, 0, 0, 0))
+    if maskable or radius_ratio == 0:
+        img.paste(GREEN + (255,), [0, 0, big, big])
+        scale = 0.80 if maskable else 0.92
+    else:
+        green = Image.new('RGBA', (big, big), GREEN + (255,))
+        img.paste(green, (0, 0), squircle_mask(big, 0.94))
+        scale = 0.92
     d = ImageDraw.Draw(img)
-    scale = 0.72 if maskable else 0.82
-    f1 = font(int(big * 0.40 * scale)); f2 = font(int(big * 0.15 * scale))
-    t1 = 'R$'; t2 = '2026'
-    b1 = d.textbbox((0, 0), t1, font=f1); b2 = d.textbbox((0, 0), t2, font=f2)
-    w1, h1 = b1[2] - b1[0], b1[3] - b1[1]; w2, h2 = b2[2] - b2[0], b2[3] - b2[1]
-    gap = int(big * 0.03)
-    y0 = (big - (h1 + gap + h2)) // 2
-    d.text(((big - w1) // 2 - b1[0], y0 - b1[1]), t1, font=f1, fill=(255, 255, 255, 255))
-    d.text(((big - w2) // 2 - b2[0], y0 + h1 + gap - b2[1]), t2, font=f2, fill=(255, 255, 255, 230))
+    W = (255, 255, 255, 255)
+    u = big * scale / 100.0     # unidade: 1% da area util
+    o = (big - big * scale) / 2.0
+    P = lambda x, y: (o + x * u, o + y * u)
+    w = int(9 * u)              # espessura do traco
+    h = 11                      # meia largura dos tracos
+    # + (esq. cima)
+    _line(d, P(32 - h, 32), P(32 + h, 32), w, W); _line(d, P(32, 32 - h), P(32, 32 + h), w, W)
+    # - (dir. cima)
+    _line(d, P(68 - h, 32), P(68 + h, 32), w, W)
+    # x (esq. baixo)
+    k = 8.5
+    _line(d, P(32 - k, 68 - k), P(32 + k, 68 + k), w, W); _line(d, P(32 + k, 68 - k), P(32 - k, 68 + k), w, W)
+    # / (dir. baixo): traco e dois pontos
+    _line(d, P(68 - h, 68), P(68 + h, 68), w, W)
+    _dot(d, P(68, 68 - 10), 5.2 * u, W); _dot(d, P(68, 68 + 10), 5.2 * u, W)
     return img.resize((size, size), Image.LANCZOS)
 
 icon(192).save('app/icons/icon-192.png')
