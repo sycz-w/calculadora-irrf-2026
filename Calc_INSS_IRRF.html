@@ -127,6 +127,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
 .gf-leg{display:flex;flex-wrap:wrap;gap:8px 16px}
 .gf-leg span{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--text2);font-weight:500}
 .gf-leg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.gf-leg b{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);font-size:.74rem;margin-left:2px}
 
 .hist{max-height:200px;overflow-y:auto}
 .hi{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:var(--r2);margin-bottom:5px;background:var(--borda2);border:1px solid var(--borda);font-size:.82rem;cursor:pointer;transition:var(--t)}
@@ -256,15 +257,18 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tex
         <div class="gf-chart">
           <svg width="120" height="120" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="38" fill="none" stroke="var(--borda)" stroke-width="10"/>
-            <circle id="cg-n" cx="50" cy="50" r="38" fill="none" stroke="var(--verde)" stroke-width="10" stroke-dasharray="0 238.8" stroke-linecap="round"/>
+            <circle id="cg-n" cx="50" cy="50" r="38" fill="none" stroke="var(--verde)" stroke-width="10" stroke-dasharray="0 238.8"/>
+            <circle id="cg-n-inss" cx="50" cy="50" r="38" fill="none" stroke="var(--azul)" stroke-width="10" stroke-dasharray="0 238.8"/>
+            <circle id="cg-n-irrf" cx="50" cy="50" r="38" fill="none" stroke="var(--vermelho)" stroke-width="10" stroke-dasharray="0 238.8"/>
+            <circle id="cg-n-out" cx="50" cy="50" r="38" fill="none" stroke="var(--amarelo)" stroke-width="10" stroke-dasharray="0 238.8"/>
           </svg>
           <div class="gf-c"><div class="pct" id="cp-n">0%</div><div class="tx">L&iacute;quido</div></div>
         </div>
         <div class="gf-leg">
-          <span><i style="background:var(--verde)"></i> L&iacute;quido</span>
-          <span><i style="background:var(--azul)"></i> INSS</span>
-          <span><i style="background:var(--vermelho)"></i> IRRF</span>
-          <span><i style="background:var(--amarelo)"></i> Outros</span>
+          <span><i style="background:var(--verde)"></i> L&iacute;quido <b id="lg-n-liq">0%</b></span>
+          <span><i style="background:var(--azul)"></i> INSS <b id="lg-n-inss">0%</b></span>
+          <span><i style="background:var(--vermelho)"></i> IRRF <b id="lg-n-irrf">0%</b></span>
+          <span><i style="background:var(--amarelo)"></i> Outros <b id="lg-n-out">0%</b></span>
         </div>
       </div>
     </div>
@@ -683,13 +687,24 @@ try { $('btn-limpa').addEventListener('click', limparHist); } catch(e) {}
 /* ================================================================
    GRAFICO
    ================================================================ */
-function setChart(suffix, pctLiq) {
-  var c = $('cg-' + suffix);
-  if (!c) return;
+function setChart(suffix, parts) {
+  // parts: {liq, inss, irrf, out} como fracoes do bruto (soma = 1). Arcos desenhados em sequencia.
   var circ = 2 * Math.PI * 38;
-  c.setAttribute('stroke-dasharray', (circ * pctLiq) + ' ' + (circ * (1 - pctLiq)));
+  var seq = [['', 'liq'], ['-inss', 'inss'], ['-irrf', 'irrf'], ['-out', 'out']];
+  var start = 0;
+  for (var i = 0; i < seq.length; i++) {
+    var f = Math.max(0, Math.min(1, (parts && parts[seq[i][1]]) || 0));
+    var c = $('cg-' + suffix + seq[i][0]);
+    if (c) {
+      c.setAttribute('stroke-dasharray', (circ * f) + ' ' + circ);
+      c.setAttribute('stroke-dashoffset', -(circ * start));
+    }
+    var lg = $('lg-' + suffix + '-' + seq[i][1]);
+    if (lg) lg.textContent = fpct.format(f);
+    start += f;
+  }
   var cp = $('cp-' + suffix);
-  if (cp) cp.textContent = fpct.format(pctLiq);
+  if (cp) cp.textContent = fpct.format((parts && parts.liq) || 0);
 }
 
 /* ================================================================
@@ -711,7 +726,7 @@ function calcNormal(save) {
 
     if (bruto <= 0) {
       safeSetText('rs-liq-n', 'R$ 0,00');
-      setChart('n', 0);
+      setChart('n', null);
       return;
     }
 
@@ -724,8 +739,12 @@ function calcNormal(save) {
     safeSetText('rs-liq-n', fmt.format(r.liq));
 
     // Grafico
-    var pl = bruto > 0 ? (r.liq / bruto) : 0;
-    setChart('n', pl);
+    setChart('n', {
+      liq: r.liq / bruto,
+      inss: r.inss.val / bruto,
+      irrf: r.irrf / bruto,
+      out: (pen + out) / bruto
+    });
 
     // INSS
     safeSetText('d-inss-base', fmt.format(Math.min(bruto, CFG.INSS.faixas[3].ate)));
