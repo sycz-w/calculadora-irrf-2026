@@ -91,7 +91,7 @@ MANIFEST = """{
   "id": "https://sycz-w.github.io/calculadora-irrf-2026/",
   "name": "Calculadora IRRF 2026",
   "short_name": "IRRF 2026",
-  "description": "Salario liquido, INSS e IRRF 2026 com a reducao da Lei 15.270/2025. Funciona offline.",
+  "description": "Salário líquido, INSS e IRRF 2026 com a redução da Lei 15.270/2025. Funciona sem internet.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -156,7 +156,7 @@ io.open('app/sw.js', 'w', encoding='utf-8', newline='\n').write(SW.replace('__VE
 pwa = html
 
 HEAD_META = """<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Salario liquido, INSS e IRRF 2026 com a reducao da Lei 15.270/2025. Funciona offline.">
+<meta name="description" content="Salário líquido, INSS e IRRF 2026 com a redução da Lei 15.270/2025. Funciona sem internet.">
 <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
@@ -212,7 +212,7 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.addEventListener('controllerchange', function () {
       if (recarregando || !navigator.serviceWorker.controller) return;
       recarregando = true;
-      toast('Atualizando para a versao nova...');
+      toast('Atualizando para a versão nova…');
       setTimeout(function () { location.reload(); }, 700);
     });
     navigator.serviceWorker.register('sw.js').then(function (reg) {
@@ -220,13 +220,13 @@ if ('serviceWorker' in navigator) {
       if (!navigator.serviceWorker.controller) {
         reg.addEventListener('updatefound', function () {
           var w = reg.installing;
-          if (w) w.addEventListener('statechange', function () { if (w.state === 'activated') toast('Pronto para usar offline'); });
+          if (w) w.addEventListener('statechange', function () { if (w.state === 'activated') toast('Pronto para usar sem internet'); });
         });
       }
     }).catch(function () {});
   });
 }
-window.addEventListener('offline', function () { toast('Sem conexao: o app continua funcionando'); });
+window.addEventListener('offline', function () { toast('Sem conexão. O app continua funcionando.'); });
 </script>
 <div class="toast" id="toast" role="status"></div>
 </body>"""

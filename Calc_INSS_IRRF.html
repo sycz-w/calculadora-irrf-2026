@@ -153,7 +153,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 .cp.on{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde2)}
 .cp .lb{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .cp .vl{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-size:clamp(.75rem,13cqw,.95rem);font-weight:800;overflow-wrap:anywhere}
-.cp .tag{display:inline-block;background:var(--verde-f);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.03em;padding:0 8px;border-radius:99px;margin-top:2px}
+.cp .tag{display:inline-block;background:var(--verde-f);color:#fff;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:0 8px;border-radius:99px;margin-top:2px}
 .cpd{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--borda2);border:1px solid var(--borda);border-radius:var(--r2);padding:6px 10px;text-align:center;font-size:.8rem;color:var(--text2);font-weight:600;transition:background var(--t),color var(--t)}
 .cpd .i{display:none;width:16px;height:16px}
 .cpd.ok{background:var(--verde2);border-color:transparent;color:var(--verde)}
@@ -229,7 +229,10 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
   .io{grid-template-columns:1fr 1fr}
   .g-in{grid-template-columns:.8fr 1fr 1.2fr}
   .g-in > .in-g:nth-child(3){grid-column:auto}
-  .ex{grid-template-columns:auto minmax(0,1fr);gap:16px}
+  /* lado a lado so quando sobra largura para o comparativo; senao ele desce para a linha de baixo */
+  .ex{display:flex;flex-wrap:wrap;gap:12px 16px}
+  .ex > .gf{flex:0 0 auto}
+  .ex > .cmp{flex:1 1 220px}
   .det{grid-template-columns:1fr 1fr}
   .det.d3 > .dc:nth-child(3){grid-column:1/-1}
   .tab{font-size:.88rem}
@@ -297,9 +300,9 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 <main class="wrap">
 
 <div class="tabs" role="tablist" aria-label="Tipo de c&aacute;lculo" data-on="n">
-  <button class="tab on" type="button" role="tab" id="tab-n" data-tab="n" aria-selected="true" aria-controls="p-n" aria-label="Bruto para l&iacute;quido">Bruto &rarr; L&iacute;quido</button>
-  <button class="tab" type="button" role="tab" id="tab-r" data-tab="r" aria-selected="false" aria-controls="p-r" aria-label="L&iacute;quido para bruto" tabindex="-1">L&iacute;quido &rarr; Bruto</button>
-  <div class="tabs-on" aria-hidden="true"><span>Bruto &rarr; L&iacute;quido</span><span>L&iacute;quido &rarr; Bruto</span></div>
+  <button class="tab on" type="button" role="tab" id="tab-n" data-tab="n" aria-selected="true" aria-controls="p-n" aria-label="Bruto para l&iacute;quido">Bruto &rarr; l&iacute;quido</button>
+  <button class="tab" type="button" role="tab" id="tab-r" data-tab="r" aria-selected="false" aria-controls="p-r" aria-label="L&iacute;quido para bruto" tabindex="-1">L&iacute;quido &rarr; bruto</button>
+  <div class="tabs-on" aria-hidden="true"><span>Bruto &rarr; l&iacute;quido</span><span>L&iacute;quido &rarr; bruto</span></div>
 </div>
 
 <!-- ABA NORMAL -->
@@ -308,7 +311,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
     <div class="card-b">
       <div class="tog">
         <div class="tog-info">
-          <span class="tog-t" id="tt-n">Desconto Simplificado</span>
+          <span class="tog-t" id="tt-n">Desconto simplificado</span>
           <span class="tog-d" id="td-n">Desconto fixo de R$ 607,20</span>
         </div>
         <span class="tog-tag on" id="tg-n">Ativado</span>
@@ -317,12 +320,12 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 
       <div class="io">
         <div class="in-h">
-          <label for="in-bruto">Sal&aacute;rio Bruto (R$)</label>
+          <label for="in-bruto">Sal&aacute;rio bruto (R$)</label>
           <input type="number" id="in-bruto" placeholder="5000,00" step="0.01" min="0" inputmode="decimal" autocomplete="off" aria-describedby="h-bruto">
           <div class="hint" id="h-bruto">O resultado aparece na hora</div>
         </div>
         <div class="res lq" role="status">
-          <div class="lb">Sal&aacute;rio L&iacute;quido Estimado</div>
+          <div class="lb">Sal&aacute;rio l&iacute;quido estimado</div>
           <div class="vl" id="rs-liq-n">R$ 0,00</div>
         </div>
       </div>
@@ -359,14 +362,14 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
             <span><i style="background:var(--g-verde)"></i> L&iacute;quido <b id="lg-n-liq">0%</b></span>
             <span><i style="background:var(--g-azul)"></i> INSS <b id="lg-n-inss">0%</b></span>
             <span><i style="background:var(--g-vermelho)"></i> IRRF <b id="lg-n-irrf">0%</b></span>
-            <span><i style="background:var(--g-amarelo)"></i> Outros <b id="lg-n-out">0%</b></span>
+            <span><i style="background:var(--g-amarelo)"></i> Pens&atilde;o e outras <b id="lg-n-out">0%</b></span>
           </div>
         </div>
         <div class="cmp">
-          <h2 class="card-t sub">Comparativo de Regimes</h2>
+          <h2 class="card-t sub">Comparativo de regimes</h2>
           <div class="cpg">
-            <div class="cp az" id="c-leg-n"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-n">R$ 0,00</div><span class="tag" id="c-leg-t-n" style="display:none">MELHOR</span></div>
-            <div class="cp am on" id="c-simp-n"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-n">R$ 0,00</div><span class="tag" id="c-simp-t-n" style="display:none">MELHOR</span></div>
+            <div class="cp az" id="c-leg-n"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-n">R$ 0,00</div><span class="tag" id="c-leg-t-n" style="display:none">Melhor</span></div>
+            <div class="cp am on" id="c-simp-n"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-n">R$ 0,00</div><span class="tag" id="c-simp-t-n" style="display:none">Melhor</span></div>
           </div>
           <div class="cpd" id="c-dif-n"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-n-t">Informe um sal&aacute;rio para comparar</span></div>
         </div>
@@ -377,7 +380,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
   </div>
 
   <div class="card">
-    <div class="card-h"><h2 class="card-t">Detalhamento do C&aacute;lculo</h2></div>
+    <div class="card-h"><h2 class="card-t">Detalhamento do c&aacute;lculo</h2></div>
     <div class="card-b">
       <div class="det">
         <div class="dc">
@@ -391,7 +394,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
           <h3 class="dc-t">Dedu&ccedil;&otilde;es IRRF</h3>
           <div class="dr"><span class="k">INSS dedut&iacute;vel</span><span class="v" id="d-ir-inss">R$ 0,00</span></div>
           <div class="dr"><span class="k">Dependentes</span><span class="v" id="d-ir-dep">R$ 0,00</span></div>
-          <div class="dr"><span class="k">Pens&atilde;o + Outras</span><span class="v" id="d-ir-pens">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Pens&atilde;o e outras</span><span class="v" id="d-ir-pens">R$ 0,00</span></div>
           <div class="dr"><span class="k">Base IRRF</span><span class="v hl" id="d-ir-base">R$ 0,00</span></div>
         </div>
       </div>
@@ -400,19 +403,19 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
         <h3 class="dc-t">Imposto de Renda</h3>
         <div class="dr"><span class="k">Regime</span><span class="v bg bg-am" id="d-ir-reg">Simplificado</span></div>
         <div class="dr"><span class="k">Faixa</span><span class="v" id="d-ir-fx">&ndash;</span></div>
-        <div class="dr"><span class="k">Imposto bruto</span><span class="v neg" id="d-ir-bruto">R$ 0,00</span></div>
-        <div class="dr" id="d-ir-red-l" style="display:none"><span class="k">Redu&ccedil;&atilde;o Lei 15.270</span><span class="v pos" id="d-ir-red">R$ 0,00</span></div>
-        <div class="dr tot"><span class="k">IRRF Final</span><span class="v neg" id="d-ir-fin">R$ 0,00</span></div>
+        <div class="dr"><span class="k">Imposto pela tabela</span><span class="v neg" id="d-ir-bruto">R$ 0,00</span></div>
+        <div class="dr" id="d-ir-red-l" style="display:none"><span class="k">Redu&ccedil;&atilde;o da Lei 15.270</span><span class="v pos" id="d-ir-red">R$ 0,00</span></div>
+        <div class="dr tot"><span class="k">IRRF a reter</span><span class="v neg" id="d-ir-fin">R$ 0,00</span></div>
       </div>
 
       <div class="rs">
-        <h3 class="rs-t">Resumo Financeiro</h3>
+        <h3 class="rs-t">Resumo financeiro</h3>
         <div class="rl"><span class="k">Bruto</span><span class="v" id="s-bruto">R$ 0,00</span></div>
         <div class="rl"><span class="k">(&minus;) INSS</span><span class="v neg" id="s-inss">R$ 0,00</span></div>
         <div class="rl"><span class="k">(&minus;) IRRF</span><span class="v neg" id="s-irrf">R$ 0,00</span></div>
         <div class="rl" id="s-pen-l" style="display:none"><span class="k">(&minus;) Pens&atilde;o</span><span class="v neg" id="s-pen">R$ 0,00</span></div>
-        <div class="rl" id="s-out-l" style="display:none"><span class="k">(&minus;) Outras</span><span class="v neg" id="s-out">R$ 0,00</span></div>
-        <div class="rl tot"><span class="k">L&Iacute;QUIDO</span><span class="v" id="s-liq">R$ 0,00</span></div>
+        <div class="rl" id="s-out-l" style="display:none"><span class="k">(&minus;) Outras dedu&ccedil;&otilde;es</span><span class="v neg" id="s-out">R$ 0,00</span></div>
+        <div class="rl tot"><span class="k">L&iacute;quido</span><span class="v" id="s-liq">R$ 0,00</span></div>
       </div>
 
     </div>
@@ -425,7 +428,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
     <div class="card-b">
       <div class="tog">
         <div class="tog-info">
-          <span class="tog-t" id="tt-r">Desconto Simplificado</span>
+          <span class="tog-t" id="tt-r">Desconto simplificado</span>
           <span class="tog-d" id="td-r">Desconto fixo de R$ 607,20</span>
         </div>
         <span class="tog-tag on" id="tg-r">Ativado</span>
@@ -434,12 +437,12 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 
       <div class="io">
         <div class="in-h rev">
-          <label for="in-liq">L&iacute;quido Desejado (R$)</label>
+          <label for="in-liq">L&iacute;quido desejado (R$)</label>
           <input type="number" id="in-liq" placeholder="4500,00" step="0.01" min="0" inputmode="decimal" autocomplete="off" aria-describedby="h-liq">
           <div class="hint" id="h-liq">Valor que voc&ecirc; quer receber</div>
         </div>
         <div class="res br" role="status">
-          <div class="lb">Bruto Necess&aacute;rio</div>
+          <div class="lb">Sal&aacute;rio bruto necess&aacute;rio</div>
           <div class="vl" id="rs-br-r">R$ 0,00</div>
         </div>
       </div>
@@ -461,38 +464,38 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
       </div>
 
       <div class="cmp">
-        <h2 class="card-t sub">Comparativo de Regimes</h2>
+        <h2 class="card-t sub">Comparativo de regimes</h2>
         <div class="cpg">
-          <div class="cp az" id="c-leg-r"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-r">R$ 0,00</div><span class="tag" id="c-leg-t-r" style="display:none">MELHOR</span></div>
-          <div class="cp am on" id="c-simp-r"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-r">R$ 0,00</div><span class="tag" id="c-simp-t-r" style="display:none">MELHOR</span></div>
+          <div class="cp az" id="c-leg-r"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-r">R$ 0,00</div><span class="tag" id="c-leg-t-r" style="display:none">Melhor</span></div>
+          <div class="cp am on" id="c-simp-r"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-r">R$ 0,00</div><span class="tag" id="c-simp-t-r" style="display:none">Melhor</span></div>
         </div>
-        <div class="cpd" id="c-dif-r"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-r-t">Informe um valor para comparar</span></div>
+        <div class="cpd" id="c-dif-r"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-r-t">Informe o l&iacute;quido desejado para comparar</span></div>
       </div>
 
     </div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h2 class="card-t">Confer&ecirc;ncia do C&aacute;lculo</h2></div>
+    <div class="card-h"><h2 class="card-t">Confer&ecirc;ncia do c&aacute;lculo</h2></div>
     <div class="card-b">
       <div class="rs">
-        <h3 class="rs-t">Verifica&ccedil;&atilde;o</h3>
+        <h3 class="rs-t">Prova do c&aacute;lculo</h3>
         <div class="rl"><span class="k">Bruto</span><span class="v" id="v-br">R$ 0,00</span></div>
         <div class="rl"><span class="k">(&minus;) INSS</span><span class="v neg" id="v-inss">R$ 0,00</span></div>
         <div class="rl"><span class="k">(&minus;) IRRF</span><span class="v neg" id="v-irrf">R$ 0,00</span></div>
         <div class="rl" id="v-pen-l" style="display:none"><span class="k">(&minus;) Pens&atilde;o</span><span class="v neg" id="v-pen">R$ 0,00</span></div>
-        <div class="rl" id="v-out-l" style="display:none"><span class="k">(&minus;) Outras</span><span class="v neg" id="v-out">R$ 0,00</span></div>
+        <div class="rl" id="v-out-l" style="display:none"><span class="k">(&minus;) Outras dedu&ccedil;&otilde;es</span><span class="v neg" id="v-out">R$ 0,00</span></div>
         <div class="rl tot"><span class="k">L&iacute;quido</span><span class="v" id="v-liq">R$ 0,00</span></div>
         <div class="rl"><span class="k">Diferen&ccedil;a</span><span class="v" id="v-dif">R$ 0,00</span></div>
       </div>
 
       <div class="dc sp2">
-        <h3 class="dc-t">Detalhes</h3>
+        <h3 class="dc-t">Regime e faixas</h3>
         <div class="dr"><span class="k">Regime</span><span class="v bg bg-am" id="d-r-reg">Simplificado</span></div>
         <div class="dr"><span class="k">Base IRRF</span><span class="v hl" id="d-r-base">R$ 0,00</span></div>
         <div class="dr"><span class="k">Faixa INSS</span><span class="v bg bg-az" id="d-r-fx-inss">&ndash;</span></div>
         <div class="dr"><span class="k">Faixa IRRF</span><span class="v bg bg-az" id="d-r-fx-irrf">&ndash;</span></div>
-        <div class="dr" id="d-r-red-l" style="display:none"><span class="k">Redu&ccedil;&atilde;o Lei 15.270</span><span class="v pos" id="d-r-red">R$ 0,00</span></div>
+        <div class="dr" id="d-r-red-l" style="display:none"><span class="k">Redu&ccedil;&atilde;o da Lei 15.270</span><span class="v pos" id="d-r-red">R$ 0,00</span></div>
       </div>
 
     </div>
@@ -507,27 +510,27 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 
 <!-- BASE LEGAL -->
 <div class="card c-base">
-  <div class="card-h"><h2 class="card-t">Base Legal 2026</h2></div>
+  <div class="card-h"><h2 class="card-t">Base legal 2026</h2></div>
   <div class="card-b">
     <div class="det d3">
       <div class="dc">
-        <h3 class="dc-t">INSS Progressivo</h3>
+        <h3 class="dc-t">INSS progressivo</h3>
         <div class="dr"><span class="k">At&eacute; R$ 1.621,00</span><span class="v">7,5%</span></div>
         <div class="dr"><span class="k">At&eacute; R$ 2.902,84</span><span class="v">9%</span></div>
         <div class="dr"><span class="k">At&eacute; R$ 4.354,27</span><span class="v">12%</span></div>
         <div class="dr"><span class="k">At&eacute; R$ 8.475,55</span><span class="v">14%</span></div>
-        <div class="dr tot"><span class="k">Teto m&aacute;ximo</span><span class="v hl">R$ 988,07</span></div>
+        <div class="dr tot"><span class="k">Desconto m&aacute;ximo (teto)</span><span class="v hl">R$ 988,07</span></div>
       </div>
       <div class="dc">
-        <h3 class="dc-t">IRRF Mensal</h3>
+        <h3 class="dc-t">IRRF mensal</h3>
         <div class="dr"><span class="k">At&eacute; R$ 2.428,80</span><span class="v bg bg-az">Isento</span></div>
         <div class="dr"><span class="k">At&eacute; R$ 2.826,65</span><span class="v">7,5%</span></div>
         <div class="dr"><span class="k">At&eacute; R$ 3.751,05</span><span class="v">15%</span></div>
         <div class="dr"><span class="k">At&eacute; R$ 4.664,68</span><span class="v">22,5%</span></div>
-        <div class="dr"><span class="k">Acima</span><span class="v">27,5%</span></div>
+        <div class="dr"><span class="k">Acima de R$ 4.664,68</span><span class="v">27,5%</span></div>
       </div>
       <div class="dc">
-        <h3 class="dc-t">Lei 15.270/2025 &mdash; Redu&ccedil;&atilde;o Progressiva</h3>
+        <h3 class="dc-t">Lei 15.270/2025 &mdash; redu&ccedil;&atilde;o progressiva</h3>
       <div class="dr"><span class="k">Isen&ccedil;&atilde;o total</span><span class="v wrap-ok">at&eacute; R$ 5.000,00</span></div>
       <div class="dr"><span class="k">Redu&ccedil;&atilde;o progressiva</span><span class="v wrap-ok">R$ 5.000,01 a R$ 7.350,00</span></div>
       <div class="dr"><span class="k">F&oacute;rmula</span><span class="v wrap-ok">978,62 &minus; (0,133145 &times; bruto)</span></div>
@@ -536,7 +539,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
   </div>
 </div>
 
-<div class="lg"><b>Nota:</b> Esta calculadora &eacute; uma simula&ccedil;&atilde;o informativa. Valores reais podem variar conforme a folha de pagamento da empresa.<br>Dependente: R$ 189,59 &middot; Simplificado: R$ 607,20 &middot; Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite</div>
+<div class="lg"><b>Nota:</b> Esta calculadora &eacute; uma simula&ccedil;&atilde;o informativa. Valores reais podem variar conforme a folha de pagamento do seu &oacute;rg&atilde;o ou empresa.<br>Dependente: R$ 189,59 &middot; Simplificado: R$ 607,20 &middot; Teto INSS: R$ 988,07 &middot; INSS truncado por faixa, como no holerite</div>
 
 </main>
 
@@ -789,7 +792,7 @@ function renderHist() {
   c.textContent = '';
   if (bl) bl.disabled = !list.length;
   if (!list.length) {
-    var e = document.createElement('div'); e.className = 'hi-empty'; e.textContent = 'Nenhum cálculo ainda';
+    var e = document.createElement('div'); e.className = 'hi-empty'; e.textContent = 'Nenhum cálculo ainda. Os que você fizer aparecem aqui.';
     c.appendChild(e);
     return;
   }
@@ -801,7 +804,7 @@ function renderHist() {
     it.title = 'Restaurar este cálculo';
     var l = document.createElement('span');
     var t = document.createElement('span'); t.className = 'tp';
-    t.textContent = histEhNormal(h) ? 'Bruto → Líquido' : 'Líquido → Bruto';
+    t.textContent = histEhNormal(h) ? 'Bruto → líquido' : 'Líquido → bruto';
     var tm = document.createElement('span'); tm.className = 'tm'; tm.textContent = String(h.tm || '');
     l.appendChild(t); l.appendChild(tm);
     var v = document.createElement('span'); v.className = 'vl'; v.textContent = String(h.res || '');
@@ -811,7 +814,7 @@ function renderHist() {
 }
 function limparHist() {
   if (!getHist().length) return;
-  if (!window.confirm('Apagar todo o histórico de cálculos?')) return;
+  if (!window.confirm('Apagar todo o histórico de cálculos? Não dá para desfazer.')) return;
   try { localStorage.removeItem('irrfh'); } catch(e) {}
   renderHist();
 }
@@ -884,7 +887,7 @@ function calcNormal(save) {
     safeSetText('tg-n', simp ? 'Ativado' : 'Desativado');
     var tg = $('tg-n');
     if (tg) tg.className = 'tog-tag ' + (simp ? 'on' : 'off');
-    safeSetText('td-n', simp ? 'Desconto fixo de R$ 607,20' : 'INSS + dependentes + pensão + outras');
+    safeSetText('td-n', simp ? 'Desconto fixo de R$ 607,20' : 'Deduz INSS, dependentes, pensão e outras');
 
     if (bruto <= 0) {
       safeSetText('rs-liq-n', 'R$ 0,00');
@@ -921,7 +924,7 @@ function calcNormal(save) {
     safeSetText('d-ir-base', fmt.format(r.base));
 
     // IRRF imposto
-    safeSetText('d-ir-reg', simp ? 'Simplificado' : 'Legais');
+    safeSetText('d-ir-reg', simp ? 'Simplificado' : 'Deduções legais');
     var dreg = $('d-ir-reg');
     if (dreg) dreg.className = 'v bg ' + (simp ? 'bg-am' : 'bg-az');
     safeSetText('d-ir-fx', r.imp.fx);
@@ -930,12 +933,12 @@ function calcNormal(save) {
     var showRed = (r.tp !== 'norm' && r.red >= 0.005);
     safeSetDisplay('d-ir-red-l', showRed);
     safeSetText('d-ir-red', '+' + fmt.format(r.red));
-    safeSetText('d-ir-fin', (r.irrf === 0) ? 'ISENTO' : '−' + fmt.format(r.irrf));
+    safeSetText('d-ir-fin', (r.irrf === 0) ? 'Isento' : '−' + fmt.format(r.irrf));
 
     // Resumo
     safeSetText('s-bruto', fmt.format(bruto));
     safeSetText('s-inss', '−' + fmt.format(r.inss.val));
-    safeSetText('s-irrf', (r.irrf === 0) ? 'ISENTO' : '−' + fmt.format(r.irrf));
+    safeSetText('s-irrf', (r.irrf === 0) ? 'Isento' : '−' + fmt.format(r.irrf));
     safeSetText('s-liq', fmt.format(r.liq));
 
     safeSetDisplay('s-pen-l', pen > 0);
@@ -962,18 +965,18 @@ function calcNormal(save) {
     if (df < 0.01) {
       setDif('c-dif-n', '', 'Os dois regimes dão o mesmo líquido');
     } else {
-      var mb = sm ? 'Simplificado' : 'Legais';
+      // um: o regime em uso ja e o melhor; senao, avisa quanto o outro pagaria a mais.
       var um = (simp && sm) || (!simp && !sm);
       setDif('c-dif-n', um ? 'ok' : 'av', um
-        ? 'Melhor regime: ' + mb + ' (+' + fmt.format(df) + ')'
-        : mb + ' renderia +' + fmt.format(df));
+        ? (sm ? 'O regime simplificado é o melhor: ' : 'O regime de deduções legais é o melhor: ') + fmt.format(df) + ' a mais'
+        : (sm ? 'Com o desconto simplificado' : 'Com deduções legais') + ' você recebe ' + fmt.format(df) + ' a mais');
     }
 
     // Historico
     if (save !== true) return;
     var now = new Date();
     addHist({
-      tipo: 'Bruto → Líquido',
+      tipo: 'Bruto → líquido',
       inp: bruto,
       res: fmt.format(r.liq),
       tm: now.toLocaleString('pt-BR', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}),
@@ -998,7 +1001,7 @@ function calcReversa(save) {
     safeSetText('tg-r', simp ? 'Ativado' : 'Desativado');
     var tgr = $('tg-r');
     if (tgr) tgr.className = 'tog-tag ' + (simp ? 'on' : 'off');
-    safeSetText('td-r', simp ? 'Desconto fixo de R$ 607,20' : 'INSS + dependentes + pensão + outras');
+    safeSetText('td-r', simp ? 'Desconto fixo de R$ 607,20' : 'Deduz INSS, dependentes, pensão e outras');
 
     if (liqD <= 0) {
       safeSetText('rs-br-r', 'R$ 0,00');
@@ -1015,7 +1018,7 @@ function calcReversa(save) {
     safeSetText('rs-br-r', fmt.format(br));
     safeSetText('v-br', fmt.format(br));
     safeSetText('v-inss', '−' + fmt.format(r.inss.val));
-    safeSetText('v-irrf', (r.irrf === 0) ? 'ISENTO' : '−' + fmt.format(r.irrf));
+    safeSetText('v-irrf', (r.irrf === 0) ? 'Isento' : '−' + fmt.format(r.irrf));
     safeSetText('v-liq', fmt.format(r.liq));
 
     safeSetDisplay('v-pen-l', pen > 0);
@@ -1026,7 +1029,7 @@ function calcReversa(save) {
     var de = $('v-dif');
     if (de) {
       if (Math.abs(df) < 0.02) {
-        de.textContent = 'Exato';
+        de.textContent = 'Nenhuma';
         de.style.color = 'var(--verde)';
       } else {
         de.textContent = (df >= 0 ? '+' : '') + fmt.format(df);
@@ -1034,7 +1037,7 @@ function calcReversa(save) {
       }
     }
 
-    safeSetText('d-r-reg', simp ? 'Simplificado' : 'Legais');
+    safeSetText('d-r-reg', simp ? 'Simplificado' : 'Deduções legais');
     var drreg = $('d-r-reg');
     if (drreg) drreg.className = 'v bg ' + (simp ? 'bg-am' : 'bg-az');
     safeSetText('d-r-base', fmt.format(r.base));
@@ -1062,17 +1065,17 @@ function calcReversa(save) {
     if (dfr < 0.01) {
       setDif('c-dif-r', '', 'Os dois regimes dão o mesmo líquido');
     } else {
-      var mb = sm ? 'Simplificado' : 'Legais';
+      // um: o regime em uso ja e o melhor; senao, avisa quanto o outro pagaria a mais.
       var um = (simp && sm) || (!simp && !sm);
       setDif('c-dif-r', um ? 'ok' : 'av', um
-        ? 'Melhor regime: ' + mb + ' (+' + fmt.format(dfr) + ')'
-        : mb + ' renderia +' + fmt.format(dfr));
+        ? (sm ? 'O regime simplificado é o melhor: ' : 'O regime de deduções legais é o melhor: ') + fmt.format(dfr) + ' a mais'
+        : (sm ? 'Com o desconto simplificado' : 'Com deduções legais') + ' você recebe ' + fmt.format(dfr) + ' a mais');
     }
 
     if (save !== true) return;
     var now = new Date();
     addHist({
-      tipo: 'Líquido → Bruto',
+      tipo: 'Líquido → bruto',
       inp: liqD,
       res: fmt.format(br),
       tm: now.toLocaleString('pt-BR', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}),

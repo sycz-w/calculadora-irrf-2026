@@ -2,7 +2,7 @@
   "id": "https://sycz-w.github.io/calculadora-irrf-2026/",
   "name": "Calculadora IRRF 2026",
   "short_name": "IRRF 2026",
-  "description": "Salario liquido, INSS e IRRF 2026 com a reducao da Lei 15.270/2025. Funciona offline.",
+  "description": "Salário líquido, INSS e IRRF 2026 com a redução da Lei 15.270/2025. Funciona sem internet.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
