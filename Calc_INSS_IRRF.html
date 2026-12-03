@@ -16,7 +16,7 @@
   /* cores de grafico (rosca e legenda) */
   --g-verde:#059669;--g-azul:#2563eb;--g-vermelho:#dc2626;--g-amarelo:#d97706;
   /* preenchimentos com texto branco */
-  --verde-f:#047857;--neutro-f:#475569;--sw-on:#059669;--sw-off:#6b7a90;
+  --verde-f:#047857;
   --foco:rgba(29,78,216,.28);--pill:var(--card);
   --r:14px;--r2:10px;--s:0 1px 3px rgba(0,0,0,.06);--s2:0 4px 14px rgba(0,0,0,.08);
   /* movimento: --t para cor e hover; curvas fortes para entrada (out) e deslocamento (in-out) */
@@ -29,7 +29,7 @@
   --azul:#93c5fd;--azul2:#1e3a5f;--verde:#6ee7b7;--verde2:#0f3d33;--vermelho:#fca5a5;--vermelho2:#4c1d24;
   --amarelo:#fcd34d;--amarelo2:#45300f;--roxo2:#33265c;
   --g-verde:#34d399;--g-azul:#60a5fa;--g-vermelho:#f87171;--g-amarelo:#fbbf24;
-  --sw-off:#8190a5;--foco:rgba(147,197,253,.35);--pill:var(--borda);
+  --foco:rgba(147,197,253,.35);--pill:var(--borda);
   --s:0 1px 3px rgba(0,0,0,.3);--s2:0 4px 14px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -85,22 +85,12 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 .card-t.sub{margin-bottom:6px}
 .card-b{padding:12px 14px}
 
-/* Desconto simplificado: uma linha so */
+/* Regime do IRRF (escolhido pela calculadora): uma linha so */
 .tog{background:linear-gradient(135deg,var(--roxo2),var(--azul2));border-radius:var(--r2);padding:7px 12px;margin-bottom:10px;border:1px solid var(--borda);display:flex;align-items:center;gap:10px}
 .tog-info{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
 .tog-t{font-weight:700;font-size:.88rem}
 .tog-d{font-size:.78rem;color:var(--text2)}
-.tog-tag{flex-shrink:0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff}
-.tog-tag.on{background:var(--verde-f)}
-.tog-tag.off{background:var(--neutro-f)}
-.sw{position:relative;width:46px;height:26px;flex-shrink:0;cursor:pointer}
-.sw::after{content:'';position:absolute;inset:-9px -4px}
-.sw input{position:absolute;opacity:0;width:0;height:0}
-.sw .sl{position:absolute;inset:0;background:var(--sw-off);border-radius:99px;transition:background var(--t)}
-.sw .sl::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform 160ms var(--ease-out);box-shadow:var(--s)}
-.sw input:checked+.sl{background:var(--sw-on)}
-.sw input:checked+.sl::before{transform:translateX(20px)}
-.sw input:focus-visible+.sl{outline:3px solid var(--azul);outline-offset:2px}
+.tog-tag{flex-shrink:0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff;background:var(--verde-f)}
 
 /* Entrada principal e resultado, lado a lado quando ha largura */
 .io{display:grid;gap:10px;margin-bottom:10px}
@@ -157,8 +147,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 .cpd{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--borda2);border:1px solid var(--borda);border-radius:var(--r2);padding:6px 10px;text-align:center;font-size:.8rem;color:var(--text2);font-weight:600;transition:background var(--t),color var(--t)}
 .cpd .i{display:none;width:16px;height:16px}
 .cpd.ok{background:var(--verde2);border-color:transparent;color:var(--verde)}
-.cpd.av{background:var(--amarelo2);border-color:transparent;color:var(--amarelo)}
-.cpd.ok .i-ok,.cpd.av .i-av{display:block}
+.cpd.ok .i-ok{display:block}
 
 .det{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
 .dc{background:var(--borda2);border-radius:var(--r2);padding:8px 10px;border:1px solid var(--borda);min-width:0}
@@ -218,7 +207,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 /* movimento reduzido: fica a opacidade e a cor; sai o deslocamento */
 @media(prefers-reduced-motion:reduce){
   .painel.on > .card{animation:fade 200ms ease backwards;animation-delay:0s}
-  .tabs-on,.gf-chart circle,.sw .sl::before{transition:none}
+  .tabs-on,.gf-chart circle{transition:none}
   .tab:active,.hd-btn:active,.hi:active{transform:none}
 }
 
@@ -278,7 +267,6 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
   <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M21.8 10A10 10 0 1 1 17 3.34"/><path d="m9 11 3 3L22 4"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
 </svg>
 
 <header class="hd">
@@ -311,11 +299,10 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
     <div class="card-b">
       <div class="tog">
         <div class="tog-info">
-          <span class="tog-t" id="tt-n">Desconto simplificado</span>
-          <span class="tog-d" id="td-n">Desconto fixo de R$ 607,20</span>
+          <span class="tog-t" id="tt-n">Regime do IRRF</span>
+          <span class="tog-d" id="td-n">A calculadora usa o que d&aacute; o maior l&iacute;quido</span>
         </div>
-        <span class="tog-tag on" id="tg-n">Ativado</span>
-        <label class="sw"><input type="checkbox" role="switch" id="ts-n" checked aria-labelledby="tt-n" aria-describedby="td-n"><span class="sl"></span></label>
+        <span class="tog-tag">Autom&aacute;tico</span>
       </div>
 
       <div class="io">
@@ -371,7 +358,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
             <div class="cp az" id="c-leg-n"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-n">R$ 0,00</div><span class="tag" id="c-leg-t-n" style="display:none">Melhor</span></div>
             <div class="cp am on" id="c-simp-n"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-n">R$ 0,00</div><span class="tag" id="c-simp-t-n" style="display:none">Melhor</span></div>
           </div>
-          <div class="cpd" id="c-dif-n"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-n-t">Informe um sal&aacute;rio para comparar</span></div>
+          <div class="cpd" id="c-dif-n"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><span id="c-dif-n-t">Informe um sal&aacute;rio para comparar</span></div>
         </div>
       </div>
 
@@ -428,11 +415,10 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
     <div class="card-b">
       <div class="tog">
         <div class="tog-info">
-          <span class="tog-t" id="tt-r">Desconto simplificado</span>
-          <span class="tog-d" id="td-r">Desconto fixo de R$ 607,20</span>
+          <span class="tog-t" id="tt-r">Regime do IRRF</span>
+          <span class="tog-d" id="td-r">A calculadora usa o que d&aacute; o maior l&iacute;quido</span>
         </div>
-        <span class="tog-tag on" id="tg-r">Ativado</span>
-        <label class="sw"><input type="checkbox" role="switch" id="ts-r" checked aria-labelledby="tt-r" aria-describedby="td-r"><span class="sl"></span></label>
+        <span class="tog-tag">Autom&aacute;tico</span>
       </div>
 
       <div class="io">
@@ -469,7 +455,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
           <div class="cp az" id="c-leg-r"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-r">R$ 0,00</div><span class="tag" id="c-leg-t-r" style="display:none">Melhor</span></div>
           <div class="cp am on" id="c-simp-r"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-r">R$ 0,00</div><span class="tag" id="c-simp-t-r" style="display:none">Melhor</span></div>
         </div>
-        <div class="cpd" id="c-dif-r"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-r-t">Informe o l&iacute;quido desejado para comparar</span></div>
+        <div class="cpd" id="c-dif-r"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><span id="c-dif-r-t">Informe o l&iacute;quido desejado para comparar</span></div>
       </div>
 
     </div>
@@ -756,11 +742,20 @@ function calcLiquido(bruto, dep, pen, out, simp) {
   };
 }
 
-function calcBrutoNec(liqDesejado, dep, pen, out, simp) {
+// Regime escolhido pela calculadora: deducoes legais, ou o desconto simplificado quando ele
+// da um liquido maior (o simplificado so vale se for mais benefico ao contribuinte).
+function calcMelhor(bruto, dep, pen, out) {
+  var rl = calcLiquido(bruto, dep, pen, out, false);
+  var rs = calcLiquido(bruto, dep, pen, out, true);
+  var simp = rs.liq > rl.liq;
+  return {r: simp ? rs : rl, rl: rl, rs: rs, simp: simp};
+}
+
+function calcBrutoNec(liqDesejado, dep, pen, out) {
   var mn = liqDesejado, mx = liqDesejado * 2.5 + 10000;
   for (var i = 0; i < 120 && (mx - mn) > 0.005; i++) {
     var m = (mn + mx) / 2;
-    if (calcLiquido(m, dep, pen, out, simp).liq < liqDesejado) mn = m;
+    if (calcMelhor(m, dep, pen, out).r.liq < liqDesejado) mn = m;
     else mx = m;
   }
   return Math.round(((mn + mx) / 2) * 100) / 100;
@@ -779,7 +774,7 @@ function addHist(entry) {
   var list = getHist();
   var t = list[0];
   if (t && t.tipo === entry.tipo && t.inp === entry.inp && t.d === entry.d &&
-      t.p === entry.p && t.o === entry.o && t.s === entry.s) return;
+      t.p === entry.p && t.o === entry.o) return;
   list.unshift(entry);
   setHist(list);
   renderHist();
@@ -826,7 +821,6 @@ function restHist(idx) {
     $('in-dep-n').value = h.d || 0;
     $('in-pen-n').value = h.p || '';
     $('in-out-n').value = h.o || '';
-    $('ts-n').checked = h.s !== false;
     tabs[0].click();
     calcNormal();
   } else {
@@ -834,7 +828,6 @@ function restHist(idx) {
     $('in-dep-r').value = h.d || 0;
     $('in-pen-r').value = h.p || '';
     $('in-out-r').value = h.o || '';
-    $('ts-r').checked = h.s !== false;
     tabs[1].click();
     calcReversa();
   }
@@ -873,6 +866,35 @@ function setChart(suffix, parts) {
 }
 
 /* ================================================================
+   UI: REGIME E COMPARATIVO (as duas abas; suf = 'n' ou 'r')
+   ================================================================ */
+// simp: true = simplificado, false = deducoes legais, null = ainda sem valor informado.
+function setRegime(suf, simp) {
+  safeSetText('tt-' + suf, simp === null ? 'Regime do IRRF' : (simp ? 'Regime: simplificado' : 'Regime: deduções legais'));
+  safeSetText('td-' + suf, simp === null ? 'A calculadora usa o que dá o maior líquido'
+    : (simp ? 'Desconto fixo de R$ 607,20' : 'Deduz INSS, dependentes, pensão e outras'));
+}
+// m: resultado de calcMelhor. Destaca o regime em uso e diz quanto ele rende a mais que o outro.
+function setComparativo(suf, m) {
+  var df = Math.abs(m.rs.liq - m.rl.liq), igual = df < 0.01;
+  safeSetText('c-leg-v-' + suf, fmt.format(m.rl.liq));
+  safeSetText('c-simp-v-' + suf, fmt.format(m.rs.liq));
+  var clt = $('c-leg-t-' + suf), cst = $('c-simp-t-' + suf);
+  if (clt) clt.style.display = (!igual && !m.simp) ? 'inline-block' : 'none';
+  if (cst) cst.style.display = (!igual && m.simp) ? 'inline-block' : 'none';
+  safeRemoveClass('c-leg-' + suf, 'on');
+  safeRemoveClass('c-leg-' + suf, 'off');
+  safeRemoveClass('c-simp-' + suf, 'on');
+  safeRemoveClass('c-simp-' + suf, 'off');
+  safeAddClass((m.simp ? 'c-simp-' : 'c-leg-') + suf, 'on');
+  safeAddClass((m.simp ? 'c-leg-' : 'c-simp-') + suf, 'off');
+  if (igual) setDif('c-dif-' + suf, '', 'Os dois regimes dão o mesmo líquido');
+  else setDif('c-dif-' + suf, 'ok', m.simp
+    ? 'Simplificado em uso: ' + fmt.format(df) + ' a mais que as deduções legais'
+    : 'Deduções legais em uso: ' + fmt.format(df) + ' a mais que o simplificado');
+}
+
+/* ================================================================
    UI: ABA NORMAL (Bruto -> Liquido)
    ================================================================ */
 function calcNormal(save) {
@@ -881,24 +903,17 @@ function calcNormal(save) {
     var dep   = getInt('in-dep-n');
     var pen   = getVal('in-pen-n');
     var out   = getVal('in-out-n');
-    var simp  = $('ts-n').checked;
-
-    // Toggle info
-    safeSetText('tg-n', simp ? 'Ativado' : 'Desativado');
-    var tg = $('tg-n');
-    if (tg) tg.className = 'tog-tag ' + (simp ? 'on' : 'off');
-    safeSetText('td-n', simp ? 'Desconto fixo de R$ 607,20' : 'Deduz INSS, dependentes, pensão e outras');
 
     if (bruto <= 0) {
+      setRegime('n', null);
       safeSetText('rs-liq-n', 'R$ 0,00');
       setChart('n', null);
       return;
     }
 
-    var r  = calcLiquido(bruto, dep, pen, out, simp);
-    var rl = calcLiquido(bruto, dep, pen, out, false);
-    var rs = calcLiquido(bruto, dep, pen, out, true);
-    var sm = rs.liq > rl.liq;
+    var m = calcMelhor(bruto, dep, pen, out);
+    var r = m.r, simp = m.simp;
+    setRegime('n', simp);
 
     // Resultado principal
     safeSetText('rs-liq-n', fmt.format(r.liq));
@@ -946,31 +961,7 @@ function calcNormal(save) {
     safeSetDisplay('s-out-l', out > 0);
     safeSetText('s-out', '−' + fmt.format(out));
 
-    // Comparativo
-    safeSetText('c-leg-v-n', fmt.format(rl.liq));
-    safeSetText('c-simp-v-n', fmt.format(rs.liq));
-    var clt = $('c-leg-t-n');
-    var cst = $('c-simp-t-n');
-    if (clt) clt.style.display = !sm ? 'inline-block' : 'none';
-    if (cst) cst.style.display = sm ? 'inline-block' : 'none';
-
-    safeRemoveClass('c-leg-n', 'on');
-    safeRemoveClass('c-leg-n', 'off');
-    safeRemoveClass('c-simp-n', 'on');
-    safeRemoveClass('c-simp-n', 'off');
-    safeAddClass(simp ? 'c-simp-n' : 'c-leg-n', 'on');
-    safeAddClass(simp ? 'c-leg-n' : 'c-simp-n', 'off');
-
-    var df = Math.abs(rs.liq - rl.liq);
-    if (df < 0.01) {
-      setDif('c-dif-n', '', 'Os dois regimes dão o mesmo líquido');
-    } else {
-      // um: o regime em uso ja e o melhor; senao, avisa quanto o outro pagaria a mais.
-      var um = (simp && sm) || (!simp && !sm);
-      setDif('c-dif-n', um ? 'ok' : 'av', um
-        ? (sm ? 'O regime simplificado é o melhor: ' : 'O regime de deduções legais é o melhor: ') + fmt.format(df) + ' a mais'
-        : (sm ? 'Com o desconto simplificado' : 'Com deduções legais') + ' você recebe ' + fmt.format(df) + ' a mais');
-    }
+    setComparativo('n', m);
 
     // Historico
     if (save !== true) return;
@@ -980,7 +971,7 @@ function calcNormal(save) {
       inp: bruto,
       res: fmt.format(r.liq),
       tm: now.toLocaleString('pt-BR', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}),
-      d: dep, p: pen, o: out, s: simp
+      d: dep, p: pen, o: out
     });
   } catch(err) {
     console.error('Erro calcNormal:', err);
@@ -996,24 +987,18 @@ function calcReversa(save) {
     var dep  = getInt('in-dep-r');
     var pen  = getVal('in-pen-r');
     var out  = getVal('in-out-r');
-    var simp = $('ts-r').checked;
-
-    safeSetText('tg-r', simp ? 'Ativado' : 'Desativado');
-    var tgr = $('tg-r');
-    if (tgr) tgr.className = 'tog-tag ' + (simp ? 'on' : 'off');
-    safeSetText('td-r', simp ? 'Desconto fixo de R$ 607,20' : 'Deduz INSS, dependentes, pensão e outras');
 
     if (liqD <= 0) {
+      setRegime('r', null);
       safeSetText('rs-br-r', 'R$ 0,00');
       return;
     }
 
-    var br = calcBrutoNec(liqD, dep, pen, out, simp);
-    var r  = calcLiquido(br, dep, pen, out, simp);
+    var br = calcBrutoNec(liqD, dep, pen, out);
+    var m  = calcMelhor(br, dep, pen, out);
+    var r  = m.r, simp = m.simp;
     var df = r.liq - liqD;
-    var rl = calcLiquido(br, dep, pen, out, false);
-    var rs = calcLiquido(br, dep, pen, out, true);
-    var sm = rs.liq > rl.liq;
+    setRegime('r', simp);
 
     safeSetText('rs-br-r', fmt.format(br));
     safeSetText('v-br', fmt.format(br));
@@ -1047,30 +1032,7 @@ function calcReversa(save) {
     safeSetDisplay('d-r-red-l', r.tp !== 'norm' && r.red >= 0.005);
     safeSetText('d-r-red', '+' + fmt.format(r.red));
 
-    safeSetText('c-leg-v-r', fmt.format(rl.liq));
-    safeSetText('c-simp-v-r', fmt.format(rs.liq));
-    var cltr = $('c-leg-t-r');
-    var cstr = $('c-simp-t-r');
-    if (cltr) cltr.style.display = !sm ? 'inline-block' : 'none';
-    if (cstr) cstr.style.display = sm ? 'inline-block' : 'none';
-
-    safeRemoveClass('c-leg-r', 'on');
-    safeRemoveClass('c-leg-r', 'off');
-    safeRemoveClass('c-simp-r', 'on');
-    safeRemoveClass('c-simp-r', 'off');
-    safeAddClass(simp ? 'c-simp-r' : 'c-leg-r', 'on');
-    safeAddClass(simp ? 'c-leg-r' : 'c-simp-r', 'off');
-
-    var dfr = Math.abs(rs.liq - rl.liq);
-    if (dfr < 0.01) {
-      setDif('c-dif-r', '', 'Os dois regimes dão o mesmo líquido');
-    } else {
-      // um: o regime em uso ja e o melhor; senao, avisa quanto o outro pagaria a mais.
-      var um = (simp && sm) || (!simp && !sm);
-      setDif('c-dif-r', um ? 'ok' : 'av', um
-        ? (sm ? 'O regime simplificado é o melhor: ' : 'O regime de deduções legais é o melhor: ') + fmt.format(dfr) + ' a mais'
-        : (sm ? 'Com o desconto simplificado' : 'Com deduções legais') + ' você recebe ' + fmt.format(dfr) + ' a mais');
-    }
+    setComparativo('r', m);
 
     if (save !== true) return;
     var now = new Date();
@@ -1079,7 +1041,7 @@ function calcReversa(save) {
       inp: liqD,
       res: fmt.format(br),
       tm: now.toLocaleString('pt-BR', {hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit'}),
-      d: dep, p: pen, o: out, s: simp
+      d: dep, p: pen, o: out
     });
   } catch(err) {
     console.error('Erro calcReversa:', err);
@@ -1090,8 +1052,8 @@ function calcReversa(save) {
    EVENT LISTENERS
    ================================================================ */
 function bindEvents() {
-  var idsN = ['in-bruto','in-dep-n','in-pen-n','in-out-n','ts-n'];
-  var idsR = ['in-liq','in-dep-r','in-pen-r','in-out-r','ts-r'];
+  var idsN = ['in-bruto','in-dep-n','in-pen-n','in-out-n'];
+  var idsR = ['in-liq','in-dep-r','in-pen-r','in-out-r'];
   function calcN() { calcNormal(false); }
   function saveN() { calcNormal(true); }
   function calcR() { calcReversa(false); }

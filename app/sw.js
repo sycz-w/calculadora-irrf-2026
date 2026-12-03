@@ -1,5 +1,5 @@
 /* Calculadora IRRF 2026 - service worker (app shell offline) */
-var CACHE = 'irrf2026-2026.12.03.13';
+var CACHE = 'irrf2026-2026.12.03.15';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
