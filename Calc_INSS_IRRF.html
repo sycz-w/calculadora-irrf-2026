@@ -17,9 +17,10 @@
   --g-verde:#059669;--g-azul:#2563eb;--g-vermelho:#dc2626;--g-amarelo:#d97706;
   /* preenchimentos com texto branco */
   --verde-f:#047857;--neutro-f:#475569;--sw-on:#059669;--sw-off:#6b7a90;
-  --foco:rgba(29,78,216,.28);
+  --foco:rgba(29,78,216,.28);--pill:var(--card);
   --r:14px;--r2:10px;--s:0 1px 3px rgba(0,0,0,.06);--s2:0 4px 14px rgba(0,0,0,.08);
-  --t:150ms ease;
+  /* movimento: --t para cor e hover; curvas fortes para entrada (out) e deslocamento (in-out) */
+  --t:150ms ease;--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1);
 }
 [data-theme=dark]{
   color-scheme:dark;
@@ -28,101 +29,145 @@
   --azul:#93c5fd;--azul2:#1e3a5f;--verde:#6ee7b7;--verde2:#0f3d33;--vermelho:#fca5a5;--vermelho2:#4c1d24;
   --amarelo:#fcd34d;--amarelo2:#45300f;--roxo2:#33265c;
   --g-verde:#34d399;--g-azul:#60a5fa;--g-vermelho:#f87171;--g-amarelo:#fbbf24;
-  --sw-off:#8190a5;--foco:rgba(147,197,253,.35);
+  --sw-off:#8190a5;--foco:rgba(147,197,253,.35);--pill:var(--borda);
   --s:0 1px 3px rgba(0,0,0,.3);--s2:0 4px 14px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45;min-height:100vh}
 :focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+/* troca de tema: nada anima, para a tela inteira mudar de uma vez */
+.no-t *,.no-t *::before,.no-t *::after{transition:none!important}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 .i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block}
 
 /* ===== LAYOUT RESPONSIVO ===== */
-.wrap{max-width:520px;margin:0 auto;padding:16px}
+.wrap{max-width:520px;margin:0 auto;padding:12px 14px}
 
-.hd{background:var(--card);border-bottom:1px solid var(--borda);padding:10px 0;position:sticky;top:0;z-index:50}
-.hd-in{max-width:520px;margin:0 auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hd{background:var(--card);border-bottom:1px solid var(--borda);padding:8px 0;position:sticky;top:0;z-index:50}
+.hd-in{max-width:520px;margin:0 auto;padding:0 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .hd-l{display:flex;align-items:center;gap:10px}
-.hd-icon{width:38px;height:38px;background:#009a00;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,154,0,.3)}
-.hd-icon svg{width:24px;height:24px;display:block}
-.hd-l h1{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.hd-icon{width:36px;height:36px;background:#009a00;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0;box-shadow:0 2px 8px rgba(0,154,0,.3)}
+.hd-icon svg{width:23px;height:23px;display:block}
+.hd-l h1{font-size:1.02rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
 .hd-l span{font-size:.75rem;color:var(--text3);font-weight:500}
 .hd-r{display:flex;gap:6px}
-.hd-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--borda);background:var(--card);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t),color var(--t)}
-.hd-btn:hover{background:var(--borda2);color:var(--text)}
-.hd-btn.sm{width:36px;height:36px;border-radius:10px}
+.hd-btn{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid var(--borda);background:var(--card);color:var(--text2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background var(--t),color var(--t),transform 160ms var(--ease-out)}
+.hd-btn:active{transform:scale(.97)}
+.hd-btn.sm{width:34px;height:34px;border-radius:10px}
 .hd-btn.sm::after{content:'';position:absolute;inset:-5px}
-.hd-btn.sm .i{width:17px;height:17px}
-.hd-btn:disabled{opacity:.45;cursor:default}
-.hd-btn:disabled:hover{background:var(--card);color:var(--text2)}
+.hd-btn.sm .i{width:16px;height:16px}
+.hd-btn:disabled{opacity:.45;cursor:default;transform:none}
 [data-theme=dark] #btn-tema .i-moon,[data-theme=light] #btn-tema .i-sun{display:none}
 
-.tabs{display:flex;gap:3px;background:var(--borda2);border:1px solid var(--borda);padding:3px;border-radius:var(--r);margin-bottom:14px}
-.tab{flex:1;min-height:44px;padding:11px 6px;border:none;background:transparent;border-radius:12px;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--text2);cursor:pointer;transition:background var(--t),color var(--t);text-align:center;white-space:nowrap}
-.tab:hover{color:var(--text)}
-.tab.on{background:var(--card);color:var(--azul);box-shadow:var(--s);font-weight:700}
-[data-theme=dark] .tab.on{background:var(--borda)}
+/* Abas: a copia .tabs-on tem o visual de "ativa" e e recortada sobre a aba escolhida;
+   texto e fundo mudam juntos quando o recorte desliza. */
+.tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--borda2);border:1px solid var(--borda);padding:3px;border-radius:var(--r);margin-bottom:10px}
+.tab{min-height:40px;padding:8px 6px;border:none;background:transparent;border-radius:12px;font-family:inherit;font-size:.85rem;font-weight:600;color:var(--text2);cursor:pointer;transition:color var(--t),transform 160ms var(--ease-out);text-align:center;white-space:nowrap}
+.tab:active{transform:scale(.97)}
+.tabs-on{position:absolute;inset:3px;display:grid;grid-template-columns:1fr 1fr;gap:3px;pointer-events:none;clip-path:inset(0 calc(50% + 1.5px) 0 0 round 12px);transition:clip-path 250ms var(--ease-in-out)}
+.tabs[data-on=r] .tabs-on{clip-path:inset(0 0 0 calc(50% + 1.5px) round 12px)}
+.tabs-on span{display:flex;align-items:center;justify-content:center;background:var(--pill);box-shadow:inset 0 0 0 1px var(--borda);color:var(--azul);font-size:.85rem;font-weight:700;border-radius:12px;white-space:nowrap}
 
-.painel{display:none;animation:in .3s ease}
+/* Troca de aba: os cartoes entram em sequencia (so opacidade e deslocamento). */
+.painel{display:none}
 .painel.on{display:block}
-@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.painel.on > .card{animation:in 240ms var(--ease-out) backwards}
+.painel.on > .card:nth-child(2){animation-delay:50ms}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes fade{from{opacity:0}}
+/* troca pelo teclado (setas): sem animacao */
+.kb .painel.on > .card{animation:none}
+.kb .tabs-on{transition:none}
 
-.card{background:var(--card);border-radius:var(--r);border:1px solid var(--borda);box-shadow:var(--s);overflow:hidden;margin-bottom:12px}
-.card-h{padding:10px 16px;min-height:48px;border-bottom:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--borda);box-shadow:var(--s);overflow:hidden;margin-bottom:10px}
+.card-h{padding:6px 14px;min-height:42px;border-bottom:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card-t{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3)}
-.card-t.sub{margin-bottom:8px}
-.card-b{padding:14px 16px}
+.card-t.sub{margin-bottom:6px}
+.card-b{padding:12px 14px}
 
-.tog{background:linear-gradient(135deg,var(--roxo2),var(--azul2));border-radius:var(--r);padding:12px 14px;margin-bottom:12px;border:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.tog-info{flex:1;min-width:0}
-.tog-t{font-weight:700;font-size:.9rem}
-.tog-d{font-size:.78rem;color:var(--text2);margin-top:2px}
-.tog-tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:5px;color:#fff}
+/* Desconto simplificado: uma linha so */
+.tog{background:linear-gradient(135deg,var(--roxo2),var(--azul2));border-radius:var(--r2);padding:7px 12px;margin-bottom:10px;border:1px solid var(--borda);display:flex;align-items:center;gap:10px}
+.tog-info{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.tog-t{font-weight:700;font-size:.88rem}
+.tog-d{font-size:.78rem;color:var(--text2)}
+.tog-tag{flex-shrink:0;padding:2px 9px;border-radius:99px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#fff}
 .tog-tag.on{background:var(--verde-f)}
 .tog-tag.off{background:var(--neutro-f)}
 .sw{position:relative;width:46px;height:26px;flex-shrink:0;cursor:pointer}
 .sw::after{content:'';position:absolute;inset:-9px -4px}
 .sw input{position:absolute;opacity:0;width:0;height:0}
 .sw .sl{position:absolute;inset:0;background:var(--sw-off);border-radius:99px;transition:background var(--t)}
-.sw .sl::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform var(--t);box-shadow:var(--s)}
+.sw .sl::before{content:'';position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform 160ms var(--ease-out);box-shadow:var(--s)}
 .sw input:checked+.sl{background:var(--sw-on)}
 .sw input:checked+.sl::before{transform:translateX(20px)}
 .sw input:focus-visible+.sl{outline:3px solid var(--azul);outline-offset:2px}
 
-.in-h{border:2.5px solid var(--azul);border-radius:var(--r);padding:16px 18px;margin-bottom:12px;transition:box-shadow var(--t);background:var(--card)}
+/* Entrada principal e resultado, lado a lado quando ha largura */
+.io{display:grid;gap:10px;margin-bottom:10px}
+.in-h{border:2px solid var(--azul);border-radius:var(--r);padding:9px 14px;transition:box-shadow var(--t);background:var(--card);min-width:0}
 .in-h.rev{border-color:var(--verde)}
 .in-h:focus-within{box-shadow:0 0 0 4px var(--foco)}
-.in-h label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
-.in-h input{width:100%;border:none;background:transparent;font-family:'JetBrains Mono',monospace;font-size:1.7rem;font-weight:700;color:var(--text);outline:none}
-.in-h input::placeholder{color:var(--text3);font-size:1.3rem;opacity:1}
-.in-h .hint{font-size:.78rem;color:var(--text3);margin-top:4px}
+.in-h label{display:block;font-weight:700;font-size:.8rem;margin-bottom:1px}
+.in-h input{width:100%;border:none;background:transparent;font-family:'JetBrains Mono',monospace;font-size:1.55rem;font-weight:700;color:var(--text);outline:none}
+.in-h input::placeholder{color:var(--text3);font-size:1.25rem;opacity:1}
+.in-h .hint{font-size:.75rem;color:var(--text3);margin-top:1px}
 
-.g-in{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
-.in-g label{font-size:.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:4px;display:block}
+.g-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;margin-bottom:12px}
+.g-in > .in-g:nth-child(3){grid-column:1/-1}
+.in-g{min-width:0}
+.in-g label{font-size:.75rem;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:3px;display:block;white-space:nowrap}
 .in-w{position:relative}
 .in-w .ic{position:absolute;left:11px;top:50%;margin-top:-8px;width:16px;height:16px;color:var(--text3);pointer-events:none}
-.in-g input{width:100%;min-height:44px;padding:9px 12px 9px 36px;border:1.5px solid var(--borda-in);border-radius:var(--r2);background:var(--card);font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--text);transition:border-color var(--t),box-shadow var(--t)}
+.in-g input{width:100%;min-height:44px;padding:8px 10px 8px 34px;border:1.5px solid var(--borda-in);border-radius:var(--r2);background:var(--card);font-family:'JetBrains Mono',monospace;font-size:1rem;color:var(--text);transition:border-color var(--t),box-shadow var(--t)}
 .in-g input::placeholder{color:var(--text3);opacity:1}
 .in-g input:focus-visible{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px var(--foco),inset 0 0 0 1px var(--azul)}
-.in-g .hint{font-size:.76rem;color:var(--text3);margin-top:3px}
+.in-g .hint{font-size:.75rem;color:var(--text3);margin-top:2px}
 
-.res{border-radius:var(--r);padding:18px;color:#fff;position:relative;overflow:hidden;margin-bottom:12px}
+.res{container-type:inline-size;border-radius:var(--r);padding:10px 16px;color:#fff;position:relative;overflow:hidden;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .res::before{content:'';position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff'%3E%3Cpath d='M20 20v-2h-2v2h-2v2h2v2h2v-2h2v-2h-2zm0-20V0h-2v2h-2v2h2v2h2V4h2V2h-2zM0 20v-2H0v2H0v2h2v2h2v-2h2v-2H2zM0 2V0H0v2H0v2h2v2h2V4h2V2H2z'/%3E%3C/g%3E%3C/svg%3E")}
 .res.lq{background:linear-gradient(135deg,#065f46,#047857)}
 .res.br{background:linear-gradient(135deg,#1e40af,#1d4ed8)}
-.res .lb{position:relative;font-size:.82rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
-.res .vl{position:relative;font-family:'JetBrains Mono',monospace;font-size:1.9rem;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.res .lb{position:relative;font-size:.76rem;font-weight:600;text-transform:uppercase;letter-spacing:.02em}
+.res .vl{position:relative;font-family:'JetBrains Mono',monospace;font-size:1.7rem;font-size:min(1.7rem,12.5cqw);font-weight:800;letter-spacing:-.02em;line-height:1.25;overflow-wrap:anywhere}
+
+/* Grafico e comparativo dividem a ultima linha do cartao */
+.ex{display:grid;gap:12px;align-items:center}
+.gf{display:flex;align-items:center;gap:12px}
+.gf-chart{position:relative;width:100px;height:100px;flex-shrink:0}
+.gf-chart svg{transform:rotate(-90deg);width:100%;height:100%;display:block}
+/* a rosca acompanha a digitacao: transicao curta, que se redireciona a cada tecla */
+.gf-chart circle{stroke-width:8;transition:stroke-dasharray 200ms var(--ease-out),stroke-dashoffset 200ms var(--ease-out)}
+.gf-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.gf-c .pct{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-weight:800;color:var(--verde);line-height:1.2}
+.gf-c .tx{font-size:.75rem;color:var(--text3);font-weight:600;text-transform:uppercase}
+.gf-leg{display:flex;flex-direction:column;gap:2px}
+.gf-leg span{display:flex;align-items:center;gap:6px;font-size:.8rem;color:var(--text2);font-weight:500;white-space:nowrap}
+.gf-leg i{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+.gf-leg b{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);font-size:.78rem;margin-left:auto;padding-left:8px}
+
+.cmp{min-width:0}
+.cpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.cp{container-type:inline-size;border-radius:var(--r2);padding:7px 6px;text-align:center;border:2px solid transparent;transition:border-color var(--t),box-shadow var(--t);min-width:0}
+.cp.az{background:var(--azul2);color:var(--azul)}
+.cp.am{background:var(--amarelo2);color:var(--amarelo)}
+.cp.on{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde2)}
+.cp .lb{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.cp .vl{font-family:'JetBrains Mono',monospace;font-size:.95rem;font-size:clamp(.75rem,13cqw,.95rem);font-weight:800;overflow-wrap:anywhere}
+.cp .tag{display:inline-block;background:var(--verde-f);color:#fff;font-size:.75rem;font-weight:800;letter-spacing:.03em;padding:0 8px;border-radius:99px;margin-top:2px}
+.cpd{display:flex;align-items:center;justify-content:center;gap:6px;background:var(--borda2);border:1px solid var(--borda);border-radius:var(--r2);padding:6px 10px;text-align:center;font-size:.8rem;color:var(--text2);font-weight:600;transition:background var(--t),color var(--t)}
+.cpd .i{display:none;width:16px;height:16px}
+.cpd.ok{background:var(--verde2);border-color:transparent;color:var(--verde)}
+.cpd.av{background:var(--amarelo2);border-color:transparent;color:var(--amarelo)}
+.cpd.ok .i-ok,.cpd.av .i-av{display:block}
 
 .det{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:8px}
-.dc{background:var(--borda2);border-radius:var(--r2);padding:12px;border:1px solid var(--borda)}
-.dc.sp{margin:0 0 10px}
-.dc.sp2{margin:10px 0}
-.dc.sp3{margin-top:8px}
-.dc-t{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:8px}
-.dr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4.5px 0;font-size:.84rem;border-bottom:1px dashed var(--borda)}
+.dc{background:var(--borda2);border-radius:var(--r2);padding:8px 10px;border:1px solid var(--borda);min-width:0}
+.dc.sp{margin:0 0 8px}
+.dc.sp2{margin:8px 0 0}
+.dc-t{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:3px}
+.dr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:3px 0;font-size:.84rem;border-bottom:1px dashed var(--borda)}
 .dr:last-child{border-bottom:none}
-.dr.tot{border-top:2px solid var(--borda);padding-top:6px;margin-top:4px}
+.dr.tot{border-top:2px solid var(--borda);padding-top:5px;margin-top:3px}
 .dr.tot .k{font-weight:700;color:var(--text)}
 .dr.tot .v{font-weight:800}
 .dr .k{color:var(--text2);font-weight:500}
@@ -131,107 +176,90 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 .dr .v.neg{color:var(--vermelho)}
 .dr .v.pos{color:var(--verde)}
 .dr .v.hl{color:var(--azul);font-weight:700}
-.dr .v.bg{font-size:.74rem;padding:2px 8px;border-radius:99px;font-weight:700;font-family:inherit}
+.dr .v.bg{font-size:.75rem;padding:1px 8px;border-radius:99px;font-weight:700;font-family:inherit}
 .bg-az{background:var(--azul2);color:var(--azul)}
 .bg-am{background:var(--amarelo2);color:var(--amarelo)}
 
-.rs{padding:12px 14px;background:linear-gradient(135deg,var(--amarelo2),var(--vermelho2));border-radius:var(--r2);border:1px solid var(--borda);margin-bottom:10px}
-.rs-t{font-size:.76rem;font-weight:700;color:var(--amarelo);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
-.rl{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:.88rem}
+.rs{padding:8px 12px;background:linear-gradient(135deg,var(--amarelo2),var(--vermelho2));border-radius:var(--r2);border:1px solid var(--borda)}
+.rs-t{font-size:.76rem;font-weight:700;color:var(--amarelo);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.rl{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:.86rem}
 .rl .k{color:var(--text2);font-weight:500}
 .rl .v{font-family:'JetBrains Mono',monospace;font-weight:600;white-space:nowrap}
 .rl .v.neg{color:var(--vermelho)}
 .rl .v.pos{color:var(--verde)}
-.rl.tot{margin-top:6px;padding-top:8px;border-top:2px solid var(--borda-in)}
-.rl.tot .k,.rl.tot .v{font-weight:800;font-size:1.05rem;color:var(--text)}
+.rl.tot{margin-top:3px;padding-top:6px;border-top:2px solid var(--borda-in)}
+.rl.tot .k,.rl.tot .v{font-weight:800;font-size:1rem;color:var(--text)}
 
-.cpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.cp{border-radius:var(--r2);padding:14px 10px;text-align:center;border:2.5px solid transparent;transition:border-color var(--t),box-shadow var(--t)}
-.cp.az{background:var(--azul2);color:var(--azul)}
-.cp.am{background:var(--amarelo2);color:var(--amarelo)}
-.cp.on{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde2)}
-.cp .lb{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.cp .vl{font-family:'JetBrains Mono',monospace;font-size:1.15rem;font-weight:800;margin-top:3px}
-.cp .tag{display:inline-block;background:var(--verde-f);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:.03em;padding:2px 9px;border-radius:99px;margin-top:5px}
-.cpd{display:flex;align-items:center;justify-content:center;gap:7px;background:var(--borda2);border:1px solid var(--borda);border-radius:var(--r2);padding:10px;text-align:center;font-size:.84rem;color:var(--text2);font-weight:600}
-.cpd .i{display:none;width:17px;height:17px}
-.cpd.ok{background:var(--verde2);border-color:transparent;color:var(--verde)}
-.cpd.av{background:var(--amarelo2);border-color:transparent;color:var(--amarelo)}
-.cpd.ok .i-ok,.cpd.av .i-av{display:block}
-
-.gf{display:flex;align-items:center;gap:16px;margin-top:10px;flex-wrap:wrap}
-.gf-chart{position:relative;width:120px;height:120px;flex-shrink:0}
-.gf-chart svg{transform:rotate(-90deg);width:100%;height:100%;display:block}
-.gf-c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.gf-c .pct{font-family:'JetBrains Mono',monospace;font-size:1.2rem;font-weight:800;color:var(--verde)}
-.gf-c .tx{font-size:.72rem;color:var(--text3);font-weight:600;text-transform:uppercase}
-.gf-leg{display:flex;flex-wrap:wrap;gap:8px 16px}
-.gf-leg span{display:flex;align-items:center;gap:5px;font-size:.8rem;color:var(--text2);font-weight:500}
-.gf-leg i{width:10px;height:10px;border-radius:2px;display:inline-block}
-.gf-leg b{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text);font-size:.78rem;margin-left:2px}
-
-.hist{max-height:220px;overflow-y:auto}
-.hi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:7px 11px;border-radius:var(--r2);margin-bottom:5px;background:var(--borda2);border:1px solid var(--borda);font:inherit;font-size:.84rem;color:var(--text);text-align:left;cursor:pointer;transition:background var(--t),border-color var(--t)}
+.hist{max-height:190px;overflow-y:auto}
+.hi{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:44px;padding:5px 11px;border-radius:var(--r2);margin-bottom:5px;background:var(--borda2);border:1px solid var(--borda);font:inherit;font-size:.84rem;color:var(--text);text-align:left;cursor:pointer;transition:background var(--t),border-color var(--t),transform 160ms var(--ease-out)}
 .hi:last-child{margin-bottom:0}
-.hi:hover{background:var(--azul2);border-color:var(--azul)}
+.hi:active{transform:scale(.98)}
 .hi:focus-visible{outline-offset:-3px}
 .hi .tp{display:block;font-weight:600;font-size:.8rem}
-.hi .tm{display:block;font-size:.74rem;color:var(--text2)}
+.hi .tm{display:block;font-size:.75rem;color:var(--text2)}
 .hi .vl{font-family:'JetBrains Mono',monospace;font-weight:700;white-space:nowrap}
-.hi-empty{text-align:center;padding:20px;color:var(--text3);font-size:.84rem}
+.hi-empty{text-align:center;padding:10px;color:var(--text3);font-size:.84rem}
 
-.lg{font-size:.78rem;color:var(--text3);text-align:center;padding:10px 0 24px;line-height:1.6}
+.lg{font-size:.78rem;color:var(--text3);text-align:center;padding:6px 0 18px;line-height:1.55}
 .lg b{color:var(--text2)}
+
+/* hover so onde ha mouse: no toque ele "gruda" depois do toque */
+@media(hover:hover) and (pointer:fine){
+  .hd-btn:hover{background:var(--borda2);color:var(--text)}
+  .hd-btn:disabled:hover{background:var(--card);color:var(--text2)}
+  .tab:hover{color:var(--text)}
+  .hi:hover{background:var(--azul2);border-color:var(--azul)}
+}
+
+@media(pointer:coarse){.tab{min-height:44px}}
 
 @media print{.hd,.tog-tag,.hd-r,.cpd,.gf,.hist,.lg{display:none!important}.card{box-shadow:none;border:1px solid #ddd}body{background:#fff}}
 ::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:var(--borda-in);border-radius:3px}
+/* movimento reduzido: fica a opacidade e a cor; sai o deslocamento */
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  .painel.on > .card{animation:fade 200ms ease backwards;animation-delay:0s}
+  .tabs-on,.gf-chart circle,.sw .sl::before{transition:none}
+  .tab:active,.hd-btn:active,.hi:active{transform:none}
 }
 
 /* Tablet */
 @media(min-width:640px){
-  .wrap{max-width:680px;padding:20px}
-  .hd-in{max-width:680px}
-  .g-in{grid-template-columns:repeat(3,1fr)}
+  .wrap{max-width:720px;padding:16px 20px}
+  .hd-in{max-width:720px;padding:0 20px}
+  .io{grid-template-columns:1fr 1fr}
+  .g-in{grid-template-columns:.8fr 1fr 1.2fr}
+  .g-in > .in-g:nth-child(3){grid-column:auto}
+  .ex{grid-template-columns:auto minmax(0,1fr);gap:16px}
   .det{grid-template-columns:1fr 1fr}
-  .in-h input{font-size:2rem}
-  .in-h input::placeholder{font-size:1.5rem}
-  .res .vl{font-size:2.2rem}
-  .tab{padding:12px 16px;font-size:.9rem}
-  .gf-chart{width:130px;height:130px}
-  .gf-c .pct{font-size:1.3rem}
+  .det.d3 > .dc:nth-child(3){grid-column:1/-1}
+  .tab{font-size:.88rem}
+  .tabs-on span{font-size:.88rem}
 }
 
-/* Desktop */
+/* Desktop: calculo e historico a esquerda, detalhamento a direita, base legal embaixo */
 @media(min-width:1024px){
-  body{font-size:15px}
-  .wrap{max-width:1100px;padding:24px;display:grid;grid-template-columns:1fr 380px;gap:20px;align-items:start}
-  .hd-in{max-width:1100px}
-  .wrap > .tabs{grid-column:1/-1;margin-bottom:4px}
-  .wrap > .painel{grid-column:1}
+  .wrap{max-width:1160px;padding:16px 24px;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:12px 14px;align-items:start}
+  .hd-in{max-width:1160px;padding:0 24px}
+  .wrap > .tabs{grid-column:1;margin-bottom:0}
   .wrap > .painel.on{display:contents}
-  #p-n > .card:first-child{grid-column:1}
-  #p-n > .card:last-child{grid-column:2;grid-row:2/span 2}
-  #p-r > .card:first-child{grid-column:1}
-  #p-r > .card:last-child{grid-column:2;grid-row:2/span 2}
-  .wrap > .card:nth-last-child(2),.wrap > .card:nth-last-child(3){grid-column:1/-1}
+  .card{margin-bottom:0}
+  .painel > .card:first-child{grid-column:1;grid-row:2}
+  .painel > .card:last-child{grid-column:2;grid-row:1/span 3}
+  .c-hist{grid-column:1;grid-row:3}
+  .c-base{grid-column:1/-1}
+  .det.d3{grid-template-columns:1fr 1fr 1.25fr;margin-bottom:0}
+  .det.d3 > .dc:nth-child(3){grid-column:auto}
   .wrap > .lg{grid-column:1/-1}
-  /* a coluna da direita e estreita: os blocos do detalhamento ficam um por linha */
-  .painel .det{grid-template-columns:1fr}
-  .res .vl{font-size:2.4rem}
-  .gf{gap:20px}
-  .gf-chart{width:140px;height:140px}
-  .gf-c .pct{font-size:1.4rem}
+  .res .vl{font-size:1.55rem;font-size:min(1.55rem,12.5cqw)}
 }
 
 /* Wide */
 @media(min-width:1400px){
-  .wrap{max-width:1300px;grid-template-columns:1fr 420px;gap:24px}
-  .hd-in{max-width:1300px}
-  .res .vl{font-size:2.6rem}
-  .in-h input{font-size:2.2rem}
+  .wrap{max-width:1320px}
+  .hd-in{max-width:1320px}
+  .res .vl{font-size:1.85rem;font-size:min(1.85rem,12.5cqw)}
+  .in-h input{font-size:1.75rem}
+  .gf-chart{width:108px;height:108px}
 }
 </style>
 </head>
@@ -268,9 +296,10 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
 
 <main class="wrap">
 
-<div class="tabs" role="tablist" aria-label="Tipo de c&aacute;lculo">
+<div class="tabs" role="tablist" aria-label="Tipo de c&aacute;lculo" data-on="n">
   <button class="tab on" type="button" role="tab" id="tab-n" data-tab="n" aria-selected="true" aria-controls="p-n" aria-label="Bruto para l&iacute;quido">Bruto &rarr; L&iacute;quido</button>
   <button class="tab" type="button" role="tab" id="tab-r" data-tab="r" aria-selected="false" aria-controls="p-r" aria-label="L&iacute;quido para bruto" tabindex="-1">L&iacute;quido &rarr; Bruto</button>
+  <div class="tabs-on" aria-hidden="true"><span>Bruto &rarr; L&iacute;quido</span><span>L&iacute;quido &rarr; Bruto</span></div>
 </div>
 
 <!-- ABA NORMAL -->
@@ -279,24 +308,30 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
     <div class="card-b">
       <div class="tog">
         <div class="tog-info">
-          <div class="tog-t" id="tt-n">Desconto Simplificado</div>
-          <div class="tog-d" id="td-n">Desconto fixo de R$ 607,20</div>
-          <span class="tog-tag on" id="tg-n">Ativado</span>
+          <span class="tog-t" id="tt-n">Desconto Simplificado</span>
+          <span class="tog-d" id="td-n">Desconto fixo de R$ 607,20</span>
         </div>
+        <span class="tog-tag on" id="tg-n">Ativado</span>
         <label class="sw"><input type="checkbox" role="switch" id="ts-n" checked aria-labelledby="tt-n" aria-describedby="td-n"><span class="sl"></span></label>
       </div>
 
-      <div class="in-h">
-        <label for="in-bruto">Sal&aacute;rio Bruto (R$)</label>
-        <input type="number" id="in-bruto" placeholder="5000,00" step="0.01" min="0" inputmode="decimal" autocomplete="off" aria-describedby="h-bruto">
-        <div class="hint" id="h-bruto">Digite o valor e veja o resultado na hora</div>
+      <div class="io">
+        <div class="in-h">
+          <label for="in-bruto">Sal&aacute;rio Bruto (R$)</label>
+          <input type="number" id="in-bruto" placeholder="5000,00" step="0.01" min="0" inputmode="decimal" autocomplete="off" aria-describedby="h-bruto">
+          <div class="hint" id="h-bruto">O resultado aparece na hora</div>
+        </div>
+        <div class="res lq" role="status">
+          <div class="lb">Sal&aacute;rio L&iacute;quido Estimado</div>
+          <div class="vl" id="rs-liq-n">R$ 0,00</div>
+        </div>
       </div>
 
       <div class="g-in">
         <div class="in-g">
           <label for="in-dep-n">Dependentes</label>
           <div class="in-w"><svg class="i ic" aria-hidden="true"><use href="#i-users"/></svg><input type="number" id="in-dep-n" placeholder="0" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" aria-describedby="h-dep-n"></div>
-          <div class="hint" id="h-dep-n">R$ 189,59 por dependente</div>
+          <div class="hint" id="h-dep-n">R$ 189,59 cada</div>
         </div>
         <div class="in-g">
           <label for="in-pen-n">Pens&atilde;o (R$)</label>
@@ -308,29 +343,36 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
         </div>
       </div>
 
-      <div class="res lq" role="status">
-        <div class="lb">Sal&aacute;rio L&iacute;quido Estimado</div>
-        <div class="vl" id="rs-liq-n">R$ 0,00</div>
+      <div class="ex">
+        <div class="gf">
+          <div class="gf-chart">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <circle cx="50" cy="50" r="38" fill="none" stroke="var(--borda)" stroke-width="10"/>
+              <circle id="cg-n" cx="50" cy="50" r="38" fill="none" stroke="var(--g-verde)" stroke-width="10" stroke-dasharray="0 238.8"/>
+              <circle id="cg-n-inss" cx="50" cy="50" r="38" fill="none" stroke="var(--g-azul)" stroke-width="10" stroke-dasharray="0 238.8"/>
+              <circle id="cg-n-irrf" cx="50" cy="50" r="38" fill="none" stroke="var(--g-vermelho)" stroke-width="10" stroke-dasharray="0 238.8"/>
+              <circle id="cg-n-out" cx="50" cy="50" r="38" fill="none" stroke="var(--g-amarelo)" stroke-width="10" stroke-dasharray="0 238.8"/>
+            </svg>
+            <div class="gf-c"><div class="pct" id="cp-n">0%</div><div class="tx">L&iacute;quido</div></div>
+          </div>
+          <div class="gf-leg">
+            <span><i style="background:var(--g-verde)"></i> L&iacute;quido <b id="lg-n-liq">0%</b></span>
+            <span><i style="background:var(--g-azul)"></i> INSS <b id="lg-n-inss">0%</b></span>
+            <span><i style="background:var(--g-vermelho)"></i> IRRF <b id="lg-n-irrf">0%</b></span>
+            <span><i style="background:var(--g-amarelo)"></i> Outros <b id="lg-n-out">0%</b></span>
+          </div>
+        </div>
+        <div class="cmp">
+          <h2 class="card-t sub">Comparativo de Regimes</h2>
+          <div class="cpg">
+            <div class="cp az" id="c-leg-n"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-n">R$ 0,00</div><span class="tag" id="c-leg-t-n" style="display:none">MELHOR</span></div>
+            <div class="cp am on" id="c-simp-n"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-n">R$ 0,00</div><span class="tag" id="c-simp-t-n" style="display:none">MELHOR</span></div>
+          </div>
+          <div class="cpd" id="c-dif-n"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-n-t">Informe um sal&aacute;rio para comparar</span></div>
+        </div>
       </div>
 
-      <div class="gf">
-        <div class="gf-chart">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <circle cx="50" cy="50" r="38" fill="none" stroke="var(--borda)" stroke-width="10"/>
-            <circle id="cg-n" cx="50" cy="50" r="38" fill="none" stroke="var(--g-verde)" stroke-width="10" stroke-dasharray="0 238.8"/>
-            <circle id="cg-n-inss" cx="50" cy="50" r="38" fill="none" stroke="var(--g-azul)" stroke-width="10" stroke-dasharray="0 238.8"/>
-            <circle id="cg-n-irrf" cx="50" cy="50" r="38" fill="none" stroke="var(--g-vermelho)" stroke-width="10" stroke-dasharray="0 238.8"/>
-            <circle id="cg-n-out" cx="50" cy="50" r="38" fill="none" stroke="var(--g-amarelo)" stroke-width="10" stroke-dasharray="0 238.8"/>
-          </svg>
-          <div class="gf-c"><div class="pct" id="cp-n">0%</div><div class="tx">L&iacute;quido</div></div>
-        </div>
-        <div class="gf-leg">
-          <span><i style="background:var(--g-verde)"></i> L&iacute;quido <b id="lg-n-liq">0%</b></span>
-          <span><i style="background:var(--g-azul)"></i> INSS <b id="lg-n-inss">0%</b></span>
-          <span><i style="background:var(--g-vermelho)"></i> IRRF <b id="lg-n-irrf">0%</b></span>
-          <span><i style="background:var(--g-amarelo)"></i> Outros <b id="lg-n-out">0%</b></span>
-        </div>
-      </div>
+
     </div>
   </div>
 
@@ -350,7 +392,7 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
           <div class="dr"><span class="k">INSS dedut&iacute;vel</span><span class="v" id="d-ir-inss">R$ 0,00</span></div>
           <div class="dr"><span class="k">Dependentes</span><span class="v" id="d-ir-dep">R$ 0,00</span></div>
           <div class="dr"><span class="k">Pens&atilde;o + Outras</span><span class="v" id="d-ir-pens">R$ 0,00</span></div>
-          <div class="dr"><span class="k">Base de c&aacute;lculo</span><span class="v hl" id="d-ir-base">R$ 0,00</span></div>
+          <div class="dr"><span class="k">Base IRRF</span><span class="v hl" id="d-ir-base">R$ 0,00</span></div>
         </div>
       </div>
 
@@ -373,12 +415,6 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
         <div class="rl tot"><span class="k">L&Iacute;QUIDO</span><span class="v" id="s-liq">R$ 0,00</span></div>
       </div>
 
-      <h3 class="card-t sub">Comparativo de Regimes</h3>
-      <div class="cpg">
-        <div class="cp az" id="c-leg-n"><div class="lb">Dedu&ccedil;&otilde;es Legais</div><div class="vl" id="c-leg-v-n">R$ 0,00</div><span class="tag" id="c-leg-t-n" style="display:none">MELHOR</span></div>
-        <div class="cp am on" id="c-simp-n"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-n">R$ 0,00</div><span class="tag" id="c-simp-t-n" style="display:none">MELHOR</span></div>
-      </div>
-      <div class="cpd" id="c-dif-n"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-n-t">Informe um sal&aacute;rio para comparar</span></div>
     </div>
   </div>
 </div>
@@ -389,24 +425,30 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
     <div class="card-b">
       <div class="tog">
         <div class="tog-info">
-          <div class="tog-t" id="tt-r">Desconto Simplificado</div>
-          <div class="tog-d" id="td-r">Desconto fixo de R$ 607,20</div>
-          <span class="tog-tag on" id="tg-r">Ativado</span>
+          <span class="tog-t" id="tt-r">Desconto Simplificado</span>
+          <span class="tog-d" id="td-r">Desconto fixo de R$ 607,20</span>
         </div>
+        <span class="tog-tag on" id="tg-r">Ativado</span>
         <label class="sw"><input type="checkbox" role="switch" id="ts-r" checked aria-labelledby="tt-r" aria-describedby="td-r"><span class="sl"></span></label>
       </div>
 
-      <div class="in-h rev">
-        <label for="in-liq">L&iacute;quido Desejado (R$)</label>
-        <input type="number" id="in-liq" placeholder="4500,00" step="0.01" min="0" inputmode="decimal" autocomplete="off" aria-describedby="h-liq">
-        <div class="hint" id="h-liq">Quanto voc&ecirc; quer receber na conta</div>
+      <div class="io">
+        <div class="in-h rev">
+          <label for="in-liq">L&iacute;quido Desejado (R$)</label>
+          <input type="number" id="in-liq" placeholder="4500,00" step="0.01" min="0" inputmode="decimal" autocomplete="off" aria-describedby="h-liq">
+          <div class="hint" id="h-liq">Valor que voc&ecirc; quer receber</div>
+        </div>
+        <div class="res br" role="status">
+          <div class="lb">Bruto Necess&aacute;rio</div>
+          <div class="vl" id="rs-br-r">R$ 0,00</div>
+        </div>
       </div>
 
       <div class="g-in">
         <div class="in-g">
           <label for="in-dep-r">Dependentes</label>
           <div class="in-w"><svg class="i ic" aria-hidden="true"><use href="#i-users"/></svg><input type="number" id="in-dep-r" placeholder="0" min="0" step="1" value="0" inputmode="numeric" autocomplete="off" aria-describedby="h-dep-r"></div>
-          <div class="hint" id="h-dep-r">R$ 189,59 por dependente</div>
+          <div class="hint" id="h-dep-r">R$ 189,59 cada</div>
         </div>
         <div class="in-g">
           <label for="in-pen-r">Pens&atilde;o (R$)</label>
@@ -418,10 +460,15 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
         </div>
       </div>
 
-      <div class="res br" role="status">
-        <div class="lb">Bruto Necess&aacute;rio</div>
-        <div class="vl" id="rs-br-r">R$ 0,00</div>
+      <div class="cmp">
+        <h2 class="card-t sub">Comparativo de Regimes</h2>
+        <div class="cpg">
+          <div class="cp az" id="c-leg-r"><div class="lb" title="Dedu&ccedil;&otilde;es legais">Legais</div><div class="vl" id="c-leg-v-r">R$ 0,00</div><span class="tag" id="c-leg-t-r" style="display:none">MELHOR</span></div>
+          <div class="cp am on" id="c-simp-r"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-r">R$ 0,00</div><span class="tag" id="c-simp-t-r" style="display:none">MELHOR</span></div>
+        </div>
+        <div class="cpd" id="c-dif-r"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-r-t">Informe um valor para comparar</span></div>
       </div>
+
     </div>
   </div>
 
@@ -448,27 +495,21 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
         <div class="dr" id="d-r-red-l" style="display:none"><span class="k">Redu&ccedil;&atilde;o Lei 15.270</span><span class="v pos" id="d-r-red">R$ 0,00</span></div>
       </div>
 
-      <h3 class="card-t sub">Comparativo de Regimes</h3>
-      <div class="cpg">
-        <div class="cp az" id="c-leg-r"><div class="lb">Dedu&ccedil;&otilde;es Legais</div><div class="vl" id="c-leg-v-r">R$ 0,00</div><span class="tag" id="c-leg-t-r" style="display:none">MELHOR</span></div>
-        <div class="cp am on" id="c-simp-r"><div class="lb">Simplificado</div><div class="vl" id="c-simp-v-r">R$ 0,00</div><span class="tag" id="c-simp-t-r" style="display:none">MELHOR</span></div>
-      </div>
-      <div class="cpd" id="c-dif-r"><svg class="i i-ok" aria-hidden="true"><use href="#i-check"/></svg><svg class="i i-av" aria-hidden="true"><use href="#i-alert"/></svg><span id="c-dif-r-t">Informe um valor para comparar</span></div>
     </div>
   </div>
 </div>
 
 <!-- HISTORICO -->
-<div class="card">
+<div class="card c-hist">
   <div class="card-h"><h2 class="card-t">Hist&oacute;rico</h2><button class="hd-btn sm" id="btn-limpa" type="button" title="Limpar hist&oacute;rico" aria-label="Limpar hist&oacute;rico"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
   <div class="card-b"><div class="hist" id="hist"></div></div>
 </div>
 
 <!-- BASE LEGAL -->
-<div class="card">
+<div class="card c-base">
   <div class="card-h"><h2 class="card-t">Base Legal 2026</h2></div>
   <div class="card-b">
-    <div class="det">
+    <div class="det d3">
       <div class="dc">
         <h3 class="dc-t">INSS Progressivo</h3>
         <div class="dr"><span class="k">At&eacute; R$ 1.621,00</span><span class="v">7,5%</span></div>
@@ -485,12 +526,12 @@ body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:var(--bg);color
         <div class="dr"><span class="k">At&eacute; R$ 4.664,68</span><span class="v">22,5%</span></div>
         <div class="dr"><span class="k">Acima</span><span class="v">27,5%</span></div>
       </div>
-    </div>
-    <div class="dc sp3">
-      <h3 class="dc-t">Lei 15.270/2025 &mdash; Redu&ccedil;&atilde;o Progressiva</h3>
+      <div class="dc">
+        <h3 class="dc-t">Lei 15.270/2025 &mdash; Redu&ccedil;&atilde;o Progressiva</h3>
       <div class="dr"><span class="k">Isen&ccedil;&atilde;o total</span><span class="v wrap-ok">at&eacute; R$ 5.000,00</span></div>
       <div class="dr"><span class="k">Redu&ccedil;&atilde;o progressiva</span><span class="v wrap-ok">R$ 5.000,01 a R$ 7.350,00</span></div>
       <div class="dr"><span class="k">F&oacute;rmula</span><span class="v wrap-ok">978,62 &minus; (0,133145 &times; bruto)</span></div>
+      </div>
     </div>
   </div>
 </div>
@@ -590,7 +631,11 @@ function toggleTheme() {
   var html = document.documentElement;
   var cur = html.getAttribute('data-theme');
   var next = (cur === 'dark') ? 'light' : 'dark';
+  // Sem transicoes durante a troca: a tela inteira muda de uma vez, em vez de so botoes e abas "desbotarem".
+  html.classList.add('no-t');
   html.setAttribute('data-theme', next);
+  void html.offsetWidth;
+  setTimeout(function () { html.classList.remove('no-t'); }, 60);
   try { localStorage.setItem('th', next); } catch(e) {}
   syncTema();
 }
@@ -612,6 +657,10 @@ try { $('btn-tema').addEventListener('click', toggleTheme); } catch(e) {}
    ================================================================ */
 var tabs = document.querySelectorAll('.tab');
 function ativaAba(tab, foco) {
+  // Pelo teclado (setas) a troca e instantanea; pelo clique, o recorte desliza e os cartoes entram.
+  document.documentElement.classList.toggle('kb', !!foco);
+  var barra = tab.parentNode;
+  if (barra) barra.setAttribute('data-on', tab.getAttribute('data-tab'));
   for (var j = 0; j < tabs.length; j++) {
     var on = (tabs[j] === tab);
     tabs[j].classList.toggle('on', on);
@@ -913,11 +962,11 @@ function calcNormal(save) {
     if (df < 0.01) {
       setDif('c-dif-n', '', 'Os dois regimes dão o mesmo líquido');
     } else {
-      var mb = sm ? 'Simplificado' : 'Deduções Legais';
+      var mb = sm ? 'Simplificado' : 'Legais';
       var um = (simp && sm) || (!simp && !sm);
       setDif('c-dif-n', um ? 'ok' : 'av', um
         ? 'Melhor regime: ' + mb + ' (+' + fmt.format(df) + ')'
-        : mb + ' renderia +' + fmt.format(df) + ' no líquido');
+        : mb + ' renderia +' + fmt.format(df));
     }
 
     // Historico
@@ -1013,11 +1062,11 @@ function calcReversa(save) {
     if (dfr < 0.01) {
       setDif('c-dif-r', '', 'Os dois regimes dão o mesmo líquido');
     } else {
-      var mb = sm ? 'Simplificado' : 'Deduções Legais';
+      var mb = sm ? 'Simplificado' : 'Legais';
       var um = (simp && sm) || (!simp && !sm);
       setDif('c-dif-r', um ? 'ok' : 'av', um
         ? 'Melhor regime: ' + mb + ' (+' + fmt.format(dfr) + ')'
-        : mb + ' renderia +' + fmt.format(dfr) + ' no líquido');
+        : mb + ' renderia +' + fmt.format(dfr));
     }
 
     if (save !== true) return;

@@ -175,9 +175,9 @@ old = '      <button class="hd-btn" id="btn-print" type="button" title="Imprimir
 assert old in pwa
 pwa = pwa.replace(old, old + '\n      <button class="hd-btn" id="btn-inst" type="button" title="Instalar app" aria-label="Instalar app" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>')
 
-TOAST_CSS = """.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--card);padding:9px 14px;border-radius:999px;font-size:.8rem;font-weight:600;box-shadow:var(--s2);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap}
+TOAST_CSS = """.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--card);padding:9px 14px;border-radius:999px;font-size:.8rem;font-weight:600;box-shadow:var(--s2);opacity:0;pointer-events:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);z-index:60;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}.painel{animation:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:opacity .2s ease}.toast,.toast.on{transform:translateX(-50%)}}
 ::-webkit-scrollbar{width:5px}"""
 old = '::-webkit-scrollbar{width:5px}'
 assert old in pwa
