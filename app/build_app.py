@@ -3,7 +3,8 @@
 import io, os, re
 from PIL import Image, ImageDraw, ImageFont
 
-os.chdir(r'D:\HD_Bk1\Calc\Calc_2026')
+# Trabalha sempre na pasta do projeto (a pasta acima de app/), onde quer que ela esteja.
+os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 SRC = 'Calc_INSS_IRRF.html'
 
 # Versao do app: data de hoje + numero do proximo commit (o build roda antes do commit).
@@ -117,7 +118,7 @@ var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png',
   './icons/icon-maskable-512.png', './icons/apple-touch-icon.png', './icons/favicon-64.png',
-  './fonts/fonts.css', './fonts/Inter.woff2', './fonts/JetBrainsMono.woff2'
+  './fonts/fonts.css', './fonts/IBMPlexSans.woff2', './fonts/JetBrainsMono.woff2'
 ];
 
 self.addEventListener('install', function (e) {
@@ -170,9 +171,9 @@ old = '<meta name="viewport" content="width=device-width, initial-scale=1.0">'
 assert old in pwa
 pwa = pwa.replace(old, HEAD_META)
 
-old = '      <button class="hd-btn" id="btn-print" title="Imprimir">&#128424;</button>'
+old = '      <button class="hd-btn" id="btn-print" type="button" title="Imprimir" aria-label="Imprimir"><svg class="i" aria-hidden="true"><use href="#i-print"/></svg></button>'
 assert old in pwa
-pwa = pwa.replace(old, old + '\n      <button class="hd-btn" id="btn-inst" title="Instalar app" style="display:none">&#11015;</button>')
+pwa = pwa.replace(old, old + '\n      <button class="hd-btn" id="btn-inst" type="button" title="Instalar app" aria-label="Instalar app" style="display:none"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></button>')
 
 TOAST_CSS = """.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--card);padding:9px 14px;border-radius:999px;font-size:.8rem;font-weight:600;box-shadow:var(--s2);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:60;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -256,8 +257,11 @@ head = html[html.index('<head>') + 6: html.index('</head>')]
 body = html[html.index('<body>') + 6: html.rindex('</body>')]
 keep = re.findall(r'<title>.*?</title>|<link[^>]*fonts\.googleapis[^>]*>|<style>[\s\S]*?</style>', head)
 art = '\n'.join(keep) + '\n' + body
-sp = r'C:\Users\FABYANNA\AppData\Local\Temp\claude\D--HD-Bk1-Calc-Calc-2026\b259f69f-4085-4d7c-9d04-9bbeb5f8adec\scratchpad'
-io.open(os.path.join(sp, 'calculadora-irrf-2026.html'), 'w', encoding='utf-8', newline='\n').write(art)
+# Fica fora do repositorio: na pasta temporaria do sistema.
+import tempfile
+art_path = os.path.join(tempfile.gettempdir(), 'calculadora-irrf-2026.html')
+io.open(art_path, 'w', encoding='utf-8', newline='\n').write(art)
+print('versao artifact:', art_path)
 
 # ---------- LEIA-ME ----------
 LEIAME = """# Calculadora IRRF 2026 - app (PWA)
@@ -272,7 +276,7 @@ Arquivos:
 - manifest.webmanifest  nome, icones e cores do app
 - sw.js                 service worker (cache do app para uso offline)
 - icons/                icones 192, 512, maskable e apple-touch
-- fonts/                Inter e JetBrains Mono locais (sem conexao com o Google Fonts)
+- fonts/                IBM Plex Sans e JetBrains Mono locais (sem conexao com o Google Fonts)
 
 Testar localmente (precisa de servidor http; service worker nao roda em file://):
 

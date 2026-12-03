@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "Calc_INSS_IRRF.html"
+        ],
+        "createdAt": "2026-12-03T21:00:49.370Z",
+        "reason": "Claude: os textos repetidos sao os valores iniciais dos campos de resultado (R$ 0,00, 0%, travessao), trocados pelo JS ao calcular; nao e mensagem duplicada"
+      }
+    ]
+  }
+}

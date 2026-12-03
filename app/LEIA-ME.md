@@ -10,7 +10,7 @@ Arquivos:
 - manifest.webmanifest  nome, icones e cores do app
 - sw.js                 service worker (cache do app para uso offline)
 - icons/                icones 192, 512, maskable e apple-touch
-- fonts/                Inter e JetBrains Mono locais (sem conexao com o Google Fonts)
+- fonts/                IBM Plex Sans e JetBrains Mono locais (sem conexao com o Google Fonts)
 
 Testar localmente (precisa de servidor http; service worker nao roda em file://):
 
