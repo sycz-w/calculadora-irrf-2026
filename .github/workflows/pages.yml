@@ -14,11 +14,10 @@ concurrency:
   group: pages
   cancel-in-progress: true
 
+# Duas etapas separadas: quando o pacote era gerado e publicado na mesma etapa,
+# a publicacao as vezes nao o encontrava (actions/deploy-pages#458).
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,5 +25,13 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: app
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
